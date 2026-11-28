@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="logo192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fredoka:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Tokens are the app's own pastel palette. Flat colour only — the app has
    no gradients, so neither does its page. */
@@ -63,9 +63,10 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 header.stuck{border-bottom-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em;font-size:1.15rem}
-.logo .wm{height:22px;width:auto}
-:root[data-theme="dark"] .wm{filter:invert(1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wm{filter:invert(1)}}
+.logo .mk{width:30px;height:30px;flex:none}
+/* The app's own wordmark: Fredoka, with the dot. */
+.logo .wt{font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:-.01em;line-height:1}
+.logo .wt i{font-style:normal;color:#3A84FE}
 .links{display:flex;gap:26px;font-size:.92rem;color:var(--fg-2);font-weight:500}
 .links a:hover{color:var(--fg)}
 @media(max-width:820px){.links{display:none}}
@@ -299,7 +300,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 56px}
 <body>
 
 <header id="hdr"><div class="wrap nav">
-  <a class="logo" href="#top" aria-label="SynClock home"><img class="wm" src="wordmark.png" width="682" height="132" alt="SynClock"></a>
+  <a class="logo" href="#top" aria-label="SynClock home"><img class="mk" src="logo.svg" width="30" height="30" alt=""><span class="wt">SynClock<i>.</i></span></a>
   <nav class="links">
     <a href="#type">Just say it</a><a href="#teams">Teams</a><a href="#voice">Voice</a><a href="#built">How it works</a><a href="#privacy">Privacy</a>
   </nav>
