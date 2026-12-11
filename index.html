@@ -67,23 +67,28 @@ p{margin:0 0 1em; max-width:68ch}
 @media (max-width: 860px){ .nav{display:none} .top .btn{margin-left:auto} }
 
 /* ---------- hero ---------- */
-.hero{display:grid; grid-template-columns:1.05fr 1fr; gap:2rem; align-items:center; padding:clamp(2.5rem, 6vw, 5.5rem) 0 clamp(2rem, 4vw, 3.5rem)}
-.hello{display:flex; align-items:center; gap:.75rem; margin-bottom:1.4rem}
+.hero{display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(1.5rem, 3vw, 3rem); align-items:center; padding:clamp(1.5rem, 3.2vw, 3rem) 0 clamp(2.2rem, 3vw, 2.8rem)}
+.hello{display:flex; align-items:center; gap:.75rem; margin-bottom:1.1rem}
 .hello img{width:52px; height:52px; border-radius:16px; object-fit:cover; object-position:50% 18%; border:3px solid #fff; box-shadow:0 0 0 1.5px var(--line)}
 .hello span{font-weight:500; color:var(--ink-2); font-size:var(--step--1); line-height:1.35}
 .hello b{display:block; color:var(--ink); font-weight:600}
-.name{font-size:var(--step-4); font-weight:900; letter-spacing:-.022em; line-height:.92; font-variation-settings:"opsz" 144}
+.name{font-size:clamp(3.1rem, 1.5rem + 4.8vw, 5.9rem); font-weight:900; letter-spacing:-.025em; line-height:.9; font-variation-settings:"opsz" 144}
 .name span{display:block}
 .name span:last-child{padding-left:.55em}
-.line{font:600 var(--step-2)/1.2 var(--display); font-variation-settings:"opsz" 72; color:var(--ink-2); margin:1.4rem 0 1rem; letter-spacing:-.01em; max-width:20ch}
-.intro{color:var(--ink-2); max-width:52ch}
-.ctas{display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.6rem}
-.open{display:inline-flex; align-items:center; gap:.55rem; margin-top:1.4rem; font-size:var(--step--1); color:var(--mint-ink); font-weight:600}
+.name span:last-child::after{content:"."; color:var(--link)}
+.line{font:600 var(--step-2)/1.2 var(--display); font-variation-settings:"opsz" 72; color:var(--ink-2); margin:1.1rem 0 .7rem; letter-spacing:-.01em; max-width:24ch; text-wrap:balance}
+.intro{color:var(--ink-2); max-width:52ch; margin-bottom:0}
+.proof{list-style:none; margin:1.3rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 13.5rem)); gap:1.2rem}
+.proof li{display:grid; align-content:start; gap:.3rem; padding-left:.85rem; border-left:2px solid var(--line); font-size:.82rem; color:var(--ink-2); line-height:1.3}
+.proof b{font:800 var(--step-2)/1 var(--display); font-variation-settings:"opsz" 60; color:var(--link); letter-spacing:-.02em}
+@media (max-width: 420px){ .proof{gap:.7rem} .proof li{padding-left:.6rem; font-size:.76rem} .hero .hello span b{font-size:.92em} }
+.ctas{display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.4rem}
+.open{display:inline-flex; align-items:center; gap:.55rem; margin-top:1.1rem; font-size:var(--step--1); color:var(--mint-ink); font-weight:600}
 .open::before{content:""; width:9px; height:9px; border-radius:50%; background:#2FB777; box-shadow:0 0 0 4px var(--mint)}
 
 /* the pile of floating windows: drag them around */
-.pile{position:relative; height:clamp(380px, 46vw, 540px); touch-action:none; user-select:none}
-.pile .hint{position:absolute; left:0; bottom:-1.6rem; font-size:var(--step--1); color:var(--ink-3)}
+.pile{position:relative; height:clamp(360px, 38vw, 490px); touch-action:none; user-select:none}
+.pile .hint{position:absolute; left:.3rem; bottom:-1.9rem; font:400 var(--step--1)/1.3 var(--hand); color:var(--ink-2)}
 .win{position:absolute; width:min(280px, 46%); border-radius:18px; background:var(--c, var(--lilac)); color:var(--ink); padding:.55rem .55rem .9rem; box-shadow:0 1px 0 rgba(35,33,58,.06), 0 18px 40px -18px var(--s, rgba(75,63,176,.45)); cursor:grab; transition:box-shadow .2s, transform .25s cubic-bezier(.2,.8,.2,1); text-decoration:none}
 .win:active{cursor:grabbing}
 .win.lift{box-shadow:0 1px 0 rgba(35,33,58,.06), 0 30px 60px -20px var(--s, rgba(75,63,176,.55)); transition:box-shadow .2s}
@@ -91,10 +96,13 @@ p{margin:0 0 1em; max-width:68ch}
 .win .bar i{width:9px; height:9px; border-radius:50%; background:rgba(35,33,58,.18)}
 .win .shot{border-radius:11px; overflow:hidden; background:#fff; aspect-ratio:16/10; position:relative}
 .win .shot img{width:100%; height:100%; object-fit:cover; object-position:top}
-.win .cap{display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; padding:.65rem .35rem 0}
-.win .cap b{font:700 1.02rem/1.1 var(--display); letter-spacing:-.01em}
-.win .cap small{font-size:.78rem; color:var(--ink-2); text-align:right}
+/* caption stacks: name on one line, note on the next, never a ragged wrap */
+.win .cap{display:grid; gap:.15rem; padding:.6rem .35rem 0; min-width:0}
+.win .cap b, .win .cap small{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.win .cap b{font:700 1rem/1.15 var(--display); letter-spacing:-.01em}
+.win .cap small{font-size:.76rem; line-height:1.2; color:var(--ink-2)}
 .globe-art, .float-art{position:absolute; inset:0; display:grid; place-items:center}
+.globe-art svg{display:block}
 @media (prefers-reduced-motion: no-preference){
   .win{animation:drop .7s cubic-bezier(.2,.9,.25,1.15) both; animation-delay:calc(var(--i) * 90ms + 150ms)}
   @keyframes drop{from{opacity:0; translate:0 -26px; scale:.96}}
@@ -103,7 +111,7 @@ p{margin:0 0 1em; max-width:68ch}
   .hero{grid-template-columns:1fr}
   .pile{height:420px; margin-top:.5rem}
 }
-@media (max-width: 600px){ .win .cap small{display:none} .win .cap b{font-size:.95rem} }
+@media (max-width: 600px){ .pile{height:375px} .win .cap small{display:none} .win .cap b{font-size:.92rem; white-space:normal} }
 
 /* ---------- now strip ---------- */
 .now{background:var(--butter); border-radius:22px; padding:1.1rem 1.4rem; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; align-items:baseline; margin-top:2.6rem}
@@ -171,8 +179,23 @@ section{padding:clamp(3.5rem, 8vw, 6.5rem) 0 0}
 /* ---------- live apps (phone) ---------- */
 .lab{display:grid; grid-template-columns:auto 1fr; gap:clamp(1.5rem, 4vw, 3.5rem); align-items:center; background:var(--sky); border-radius:32px; padding:clamp(1.4rem, 3vw, 2.6rem)}
 @media (max-width: 860px){ .lab{grid-template-columns:1fr; justify-items:center} }
-.phone{width:300px; height:620px; border-radius:46px; background:#fff; padding:12px; box-shadow:0 0 0 2px rgba(35,33,58,.08), 0 30px 60px -28px rgba(30,90,156,.55); position:relative}
-.phone .screen{width:100%; height:100%; border-radius:36px; overflow:hidden; position:relative; background:var(--paper)}
+/* iPhone 15 Pro body, scaled from the QuickGo emulator (393x852 -> 300x620) */
+.phone{width:300px; height:620px; border-radius:48px; background:#050505; padding:10px; position:relative;
+  box-shadow:inset 0 0 0 1.5px #77777c, inset 0 0 0 4px #2c2c2f, inset 0 0 0 5px #0b0b0c, 0 0 0 1px #3a3a3d, 0 30px 60px -24px rgba(20,24,40,.6)}
+.phone .hw{position:absolute; width:3px; background:#3a3a3d; box-shadow:inset -1px 0 1px rgba(255,255,255,.12)}
+.phone .hw.l{left:-3px; top:96px; height:126px; border-radius:2px 0 0 2px; background:linear-gradient(#3a3a3d 0 20px, transparent 20px 38px, #3a3a3d 38px 74px, transparent 74px 90px, #3a3a3d 90px)}
+.phone .hw.r{right:-3px; top:136px; height:60px; border-radius:0 2px 2px 0}
+.phone .screen{width:100%; height:100%; border-radius:38px; overflow:hidden; position:relative; background:var(--paper); padding:44px 0 20px}
+.phone .screen::after{content:""; position:absolute; top:10px; left:50%; transform:translateX(-50%); width:88px; height:26px; border-radius:14px; background:#000; z-index:30; pointer-events:none} /* Dynamic Island */
+/* status bar + home indicator: the app is in an iframe and can't paint the safe areas, so the frame does */
+.phone .sys-top,.phone .sys-bottom{position:absolute; left:0; right:0; z-index:25; pointer-events:none; transition:background .3s, color .3s}
+.phone .sys-top{top:0; height:44px; display:flex; justify-content:space-between; align-items:flex-start; padding:15px 24px 0 30px; font:600 14px/16px -apple-system, "SF Pro Text", system-ui, sans-serif; letter-spacing:.2px; background:var(--paper); color:var(--ink)}
+.phone .sys-top .ico{display:flex; align-items:center; gap:5px; height:16px}
+.phone .sys-top svg{display:block; fill:currentColor}
+.phone .sys-bottom{bottom:0; height:20px; background:var(--paper)}
+.phone .sys-bottom::after{content:""; position:absolute; bottom:6px; left:50%; transform:translateX(-50%); width:100px; height:4px; border-radius:2px; background:#111; opacity:.85}
+.phone.on .sys-top{background:var(--bar); color:var(--bar-ink)}
+.phone.on .sys-bottom{background:var(--bot)}
 .phone iframe{width:100%; height:100%; border:0; display:block; background:#fff}
 .phone .loader{position:absolute; inset:0; display:grid; place-items:center; background:var(--paper); color:var(--ink-2); font-weight:600; transition:opacity .3s}
 .phone .loader.off{opacity:0; pointer-events:none}
@@ -251,41 +274,49 @@ html, body{overflow-x:clip}
 @media (prefers-reduced-motion: reduce){ .reveal{opacity:1 !important; transform:none !important} }
 
 /* ===== doors ===== */
-.corridor-hint{text-align:center; color:var(--ink-3); font-size:var(--step--1); margin:.2rem 0 1.1rem}
-.corridor{list-style:none; margin:0 0 2.4rem; padding:0; display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(.45rem,1.3vw,1rem); align-items:end}
-.door{position:relative; rotate:var(--tilt)}
-.door__link{display:block; text-decoration:none; border-radius:1rem}
+.corridor-hint{color:var(--ink-3); font-size:var(--step--1); margin:-1.2rem 0 1.4rem}
+/* --arch: a flatter elliptical arch leaves room for text inside the doorway */
+.corridor{--arch:50% 50% 0 0 / 38% 38% 0 0; list-style:none; margin:0 0 2.4rem; padding:0; display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(.45rem,1.3vw,1rem); align-items:end}
+.door{position:relative; rotate:var(--tilt); --door-open:80deg}
+.door__link{display:block; max-width:13rem; margin-inline:auto; text-decoration:none; border-radius:1rem}
+.door__link:focus-visible{outline-offset:.75rem}
+.door__link:is(:hover,:focus-visible){--door-open:84deg}
 .door__plate{display:block; text-align:center; margin-bottom:.55rem}
 .door__name{display:block; font:800 var(--step--1)/1.1 var(--display); color:var(--ink); letter-spacing:-.01em}
-.door__meta{display:block; margin-top:.12rem; font-size:.68rem; font-weight:600; color:var(--ink-3); line-height:1.25}
-.door__frame{display:block; position:relative; aspect-ratio:4/5.2; border:3px solid var(--ink); border-bottom:0; border-radius:999px 999px 0 0; background:#F3E3C9}
+.door__meta{display:block; margin-top:.15rem; font-size:.75rem; font-weight:600; color:var(--ink-2); line-height:1.25}
+.door__frame{display:block; position:relative; height:10rem; border:3px solid var(--ink); border-bottom:0; border-radius:var(--arch); background:#F3E3C9}
 .door__frame::after{content:""; position:absolute; left:-.5rem; right:-.5rem; bottom:-.6rem; height:.55rem; border:3px solid var(--ink); border-radius:.35rem; background:#DC9A52}
 /* .door__way sits at inset -3px and hides the frame border, so draw the arch
    outline on top of everything to keep the outlined style consistent */
 .door__frame::before{content:""; position:absolute; inset:-3px; border:3px solid var(--ink); border-bottom:0;
-  border-radius:999px 999px 0 0; pointer-events:none; z-index:3}
-.door__way{position:absolute; inset:-3px -3px 0; border-radius:999px 999px 0 0; overflow:hidden; perspective:700px; perspective-origin:0; --door-open:78deg}
-.door__room{position:absolute; inset:0; border-radius:inherit; display:grid; place-items:center; padding:.45rem;
+  border-radius:var(--arch); pointer-events:none; z-index:3}
+.door__way{position:absolute; inset:-3px -3px 0; border-radius:var(--arch); overflow:hidden; perspective:700px; perspective-origin:0}
+/* left padding clears the open leaf, which still covers the hinge side */
+.door__room{position:absolute; inset:0; border-radius:inherit; display:flex; flex-direction:column; justify-content:flex-end; gap:.25rem; padding:.6rem .6rem .75rem 2rem;
   background:
     radial-gradient(135% 85% at 0% 52%, #FFF8E9 0%, color-mix(in srgb, var(--door) 45%, #FFF6E6) 58%,
       color-mix(in srgb, var(--door) 75%, #E6C79E) 100%);
   box-shadow:inset 0 0 1rem rgba(122,72,32,.16)}
-.door__room-label{font:700 .72rem/1.2 var(--body); color:var(--ink); text-align:center; letter-spacing:.01em}
-.door__leaf{position:absolute; inset:0; transform-origin:0; border:3px solid var(--ink); border-bottom:0; border-radius:999px 999px 0 0;
+.door__room-label{font:700 .8rem/1.2 var(--body); color:var(--ink); letter-spacing:.01em}
+.door__room-desc{font:500 .75rem/1.3 var(--body); color:var(--ink-2)}
+/* Doors are open by default (no JS, reduced motion). The page script adds
+   .is-shut and swings each one open with data-open once it is on screen;
+   hover or keyboard focus opens a shut door early. */
+.door__leaf{position:absolute; inset:0; transform-origin:0; border:3px solid var(--ink); border-bottom:0; border-radius:var(--arch);
   background:repeating-linear-gradient(90deg, transparent 0 calc(25% - 1.5px), #2a170e2e calc(25% - 1.5px) 25%), var(--door);
-  transition:transform .62s var(--ease-silk)}
-.door__leaf::before{content:""; position:absolute; inset:12% 14% 9%; border:2.5px solid #fffdf847; border-radius:999px 999px .5rem .5rem}
+  transform:rotateY(var(--door-open)); transition:transform .62s var(--ease-silk) var(--d,0ms)}
+.is-shut .door:not([data-open]) .door__leaf{transform:none}
+.is-shut .door__link:is(:hover,:focus-visible) .door__leaf{transform:rotateY(var(--door-open)); transition-delay:0ms}
+.door__leaf::before{content:""; position:absolute; inset:12% 14% 9%; border:2.5px solid #fffdf847; border-radius:50% 50% .5rem .5rem / 30% 30% .5rem .5rem}
 .door__knob{position:absolute; top:56%; right:11%; width:.68rem; aspect-ratio:1; border:2.5px solid var(--ink); border-radius:50%; background:#F5C86B}
-.door__link:is(:hover,:focus-visible) .door__leaf, .door[data-open="true"] .door__leaf{transform:rotateY(var(--door-open))}
 .door__link:is(:hover,:focus-visible) .door__name{color:var(--link)}
-@supports (animation-timeline: view()){
-  /* name the timeline on .door: .door__way is overflow:hidden, so view() there
-     resolves against that clipped box and pins progress at 1. */
-  .door{view-timeline-name:--doorline; view-timeline-axis:block}
-  .door__leaf{animation:door-open linear both; animation-timeline:--doorline; animation-range:entry 60% cover 42%}
+@media (max-width:1000px){ .corridor{grid-template-columns:repeat(3,1fr); gap:1.6rem 1.2rem} }
+/* phones: one swipeable row that bleeds to the screen edge so the next door peeks in */
+@media (max-width:600px){
+  .corridor{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:9.5rem; gap:1rem; overflow-x:auto; overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory; margin-inline:-1.25rem; padding:.9rem 1.25rem 1.4rem; scroll-padding-inline:1.25rem}
+  .door{scroll-snap-align:start}
 }
-@keyframes door-open{0%{transform:rotateY(0)} 100%{transform:rotateY(var(--door-open))}}
-@media (max-width:880px){ .corridor{grid-template-columns:repeat(3,1fr); gap:1rem 1.2rem} }
 
 /* ===== section motion ===== */
 @keyframes stamp-in{0%{opacity:0; scale:1.7; rotate:calc(var(--tilt,0deg) - 16deg)} 55%{opacity:1; scale:.93} 75%{scale:1.03} 100%{opacity:1; scale:1; rotate:var(--tilt,0deg)}}
@@ -330,6 +361,11 @@ html, body{overflow-x:clip}
       <h1 class="name"><span>Shaurya</span><span>Shakya</span></h1>
       <p class="line">I design the interface, then build it.</p>
       <p class="intro">I take products from the first sketch to production: travafa.com's interface from zero, a Go payment service, an offline-first sync layer, a live e-pharmacy I founded, and open source tools like SnapFloat.</p>
+      <ul class="proof">
+        <li><b>645</b><span>commits across 8 repos at Travafa</span></li>
+        <li><b>76K</b><span>search impressions for my e-pharmacy in 3 months</span></li>
+        <li><b>4th</b><span>of 58 in the Smart India Hackathon 2025 qualifier</span></li>
+      </ul>
       <div class="ctas">
         <a class="btn solid" href="mailto:iiitianshauryashakya8055@gmail.com">Email me</a>
         <a class="btn" href="#work">See the work</a>
@@ -344,7 +380,29 @@ html, body{overflow-x:clip}
         <div class="bar"><i></i><i></i><i></i></div>
         <div class="shot" style="background:#EAF3FF">
           <div class="globe-art" aria-hidden="true">
-            <svg viewBox="0 0 200 125" width="100%" height="100%"><circle cx="100" cy="66" r="46" fill="#fff" stroke="#1E5A9C" stroke-width="2.5"/><ellipse cx="100" cy="66" rx="20" ry="46" fill="none" stroke="#1E5A9C" stroke-width="2"/><path d="M54 66h92M60 44h80M60 88h80" stroke="#1E5A9C" stroke-width="2" fill="none"/><path d="M70 50 Q100 18 132 56" stroke="#5B4BD6" stroke-width="3" fill="none" stroke-dasharray="5 5"/><circle cx="70" cy="50" r="5" fill="#FF8FB1"/><circle cx="132" cy="56" r="5" fill="#2FB777"/></svg>
+            <!-- a drawn travel-site mock, no external image -->
+            <svg viewBox="0 0 160 100" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="tv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDDF3"/><stop offset="1" stop-color="#F2F8FE"/></linearGradient></defs>
+              <rect width="160" height="100" fill="url(#tv-sky)"/>
+              <circle cx="132" cy="32" r="9" fill="#FFD27A"/>
+              <path d="M0 72 30 44 52 60 80 34 110 62 132 48 160 66V100H0Z" fill="#A9CCE8"/>
+              <path d="M0 84 26 66 48 78 72 60 102 80 128 68 160 84V100H0Z" fill="#6FA0CF"/>
+              <path d="M58 40Q98 6 140 22" fill="none" stroke="#1E5A9C" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <circle cx="58" cy="40" r="2.6" fill="#B4531F"/><circle cx="140" cy="22" r="2.6" fill="#2FB777"/>
+              <rect width="160" height="14" fill="#fff"/>
+              <rect x="8" y="4" width="6" height="6" rx="2" fill="#1E5A9C"/>
+              <text x="17" y="9.6" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="6.4" fill="#1E5A9C">travafa</text>
+              <rect x="86" y="6" width="12" height="2.4" rx="1.2" fill="#C9D6E2"/><rect x="102" y="6" width="12" height="2.4" rx="1.2" fill="#C9D6E2"/>
+              <rect x="122" y="3.5" width="30" height="7.4" rx="3.7" fill="#B4531F"/>
+              <rect x="12" y="22" width="62" height="6" rx="3" fill="#23415F"/>
+              <rect x="12" y="31" width="44" height="6" rx="3" fill="#23415F" opacity=".75"/>
+              <rect x="12" y="43" width="88" height="13" rx="6.5" fill="#fff" stroke="#1E5A9C" stroke-width=".8"/>
+              <rect x="20" y="48" width="42" height="3" rx="1.5" fill="#C9D6E2"/>
+              <circle cx="92.5" cy="49.5" r="4.4" fill="#B4531F"/>
+              <g fill="#fff"><rect x="12" y="68" width="42" height="26" rx="4"/><rect x="59" y="68" width="42" height="26" rx="4"/><rect x="106" y="68" width="42" height="26" rx="4"/></g>
+              <rect x="14.5" y="70.5" width="37" height="14" rx="2.5" fill="#FFD9B8"/><rect x="61.5" y="70.5" width="37" height="14" rx="2.5" fill="#CDEBD0"/><rect x="108.5" y="70.5" width="37" height="14" rx="2.5" fill="#E3D7F5"/>
+              <g fill="#C9D6E2"><rect x="15" y="88" width="24" height="2.4" rx="1.2"/><rect x="62" y="88" width="20" height="2.4" rx="1.2"/><rect x="109" y="88" width="26" height="2.4" rx="1.2"/></g>
+            </svg>
           </div>
         </div>
         <div class="cap"><b>travafa.com</b><small>interface built from zero</small></div>
@@ -352,7 +410,7 @@ html, body{overflow-x:clip}
       <a class="win" href="#ams" style="--c:var(--mint); --s:rgba(31,107,74,.45); --i:1; left:50%; top:0%; rotate:3deg">
         <div class="bar"><i></i><i></i><i></i></div>
         <div class="shot"><img src="img/armymedicinesupplier.jpg" alt="" loading="eager"></div>
-        <div class="cap"><b>Army Medicine Supplier</b><small>founder, live</small></div>
+        <div class="cap"><b>Army Medicine Supplier</b><small>founder, live e-pharmacy</small></div>
       </a>
       <a class="win" href="#snapfloat" style="--c:var(--lilac); --s:rgba(75,63,176,.5); --i:2; left:6%; top:50%; rotate:2deg">
         <div class="bar"><i></i><i></i><i></i></div>
@@ -380,12 +438,12 @@ html, body{overflow-x:clip}
       <p>Products I designed and built end to end, from the first screen to production.</p>
     </div>
 
-    <p class="corridor-hint">Six projects, six doors. They open as you scroll, or when you point at one.</p>
+    <p class="corridor-hint">Six projects, six doors. Step through one to jump to its write-up.</p>
     <ul class="corridor" aria-label="Projects"><li class="door" style="--door:var(--sky); --tilt:0.8deg">
         <a class="door__link" href="#travafa">
           <span class="door__plate"><span class="door__name">Travafa</span><span class="door__meta">Intern, since Dec 2025</span></span>
           <span class="door__frame"><span class="door__way">
-            <span class="door__room"><span class="door__room-label">travafa.com</span></span>
+            <span class="door__room"><span class="door__room-label">travafa.com</span><span class="door__room-desc">Trip planning on web, iOS and Android</span></span>
             <span class="door__leaf"><span class="door__knob"></span></span>
           </span></span>
         </a>
@@ -393,15 +451,15 @@ html, body{overflow-x:clip}
         <a class="door__link" href="#ams">
           <span class="door__plate"><span class="door__name">Army Medicine</span><span class="door__meta">Founder, live</span></span>
           <span class="door__frame"><span class="door__way">
-            <span class="door__room"><span class="door__room-label">e-pharmacy</span></span>
+            <span class="door__room"><span class="door__room-label">e-pharmacy</span><span class="door__room-desc">Medicines delivered to ECHS beneficiaries</span></span>
             <span class="door__leaf"><span class="door__knob"></span></span>
           </span></span>
         </a>
       </li><li class="door" style="--door:var(--peach); --tilt:0.8deg">
         <a class="door__link" href="#synclock">
-          <span class="door__plate"><span class="door__name">SynClock</span><span class="door__meta">Solo, Android</span></span>
+          <span class="door__plate"><span class="door__name">SynClock</span><span class="door__meta">Live on Google Play</span></span>
           <span class="door__frame"><span class="door__way">
-            <span class="door__room"><span class="door__room-label">reminders</span></span>
+            <span class="door__room"><span class="door__room-label">reminders</span><span class="door__room-desc">Family reminders that become exact alarms</span></span>
             <span class="door__leaf"><span class="door__knob"></span></span>
           </span></span>
         </a>
@@ -409,7 +467,7 @@ html, body{overflow-x:clip}
         <a class="door__link" href="#snapfloat">
           <span class="door__plate"><span class="door__name">SnapFloat</span><span class="door__meta">Open source v1.2</span></span>
           <span class="door__frame"><span class="door__way">
-            <span class="door__room"><span class="door__room-label">screenshots</span></span>
+            <span class="door__room"><span class="door__room-label">screenshots</span><span class="door__room-desc">Floating screenshots for Linux and Windows</span></span>
             <span class="door__leaf"><span class="door__knob"></span></span>
           </span></span>
         </a>
@@ -417,7 +475,7 @@ html, body{overflow-x:clip}
         <a class="door__link" href="#sehat">
           <span class="door__plate"><span class="door__name">Sehat Sathi</span><span class="door__meta">SIH 2025, lead</span></span>
           <span class="door__frame"><span class="door__way">
-            <span class="door__room"><span class="door__room-label">telemedicine</span></span>
+            <span class="door__room"><span class="door__room-label">telemedicine</span><span class="door__room-desc">Offline-first care for 173 villages</span></span>
             <span class="door__leaf"><span class="door__knob"></span></span>
           </span></span>
         </a>
@@ -425,7 +483,7 @@ html, body{overflow-x:clip}
         <a class="door__link" href="#quickgo">
           <span class="door__plate"><span class="door__name">QuickGo</span><span class="door__meta">First product, 2024</span></span>
           <span class="door__frame"><span class="door__way">
-            <span class="door__room"><span class="door__room-label">e-commerce</span></span>
+            <span class="door__room"><span class="door__room-label">e-commerce</span><span class="door__room-desc">Shop and services in three Flutter apps</span></span>
             <span class="door__leaf"><span class="door__knob"></span></span>
           </span></span>
         </a>
@@ -549,8 +607,18 @@ html, body{overflow-x:clip}
       <p>Real web builds of my Flutter apps, running inside the phone. Pick one and tap around.</p>
     </div>
     <div class="lab">
-      <div class="phone">
+      <div class="phone" id="phone">
+        <span class="hw l" aria-hidden="true"></span><span class="hw r" aria-hidden="true"></span>
         <div class="screen">
+          <div class="sys-top" aria-hidden="true">
+            <span id="sysClock">9:41</span>
+            <span class="ico">
+              <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 2.3c2.1 0 4 .8 5.5 2.1l1.2-1.2A9.6 9.6 0 0 0 7.5.6 9.6 9.6 0 0 0 .8 3.2L2 4.4a7.9 7.9 0 0 1 5.5-2.1z"/><path d="M7.5 5.6c1.2 0 2.3.5 3.2 1.2l1.2-1.2A6.3 6.3 0 0 0 7.5 3.9c-1.7 0-3.2.6-4.4 1.7l1.2 1.2c.9-.7 2-1.2 3.2-1.2z"/><path d="M7.5 11 9.5 8.3a3 3 0 0 0-4 0z"/></svg>
+              <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M23 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".45"/></svg>
+            </span>
+          </div>
+          <div class="sys-bottom"></div>
           <iframe id="screen" title="Live app demo" src="about:blank"></iframe>
           <div class="loader off" id="loader">Loading…</div>
           <div class="start" id="start"><p>Pick an app to start it here.</p><button class="btn solid" id="boot" type="button">Start QuickGo</button></div>
@@ -648,15 +716,20 @@ addEventListener("scroll", () => topbar.classList.toggle("scrolled", scrollY > 8
 (() => {
   const APPS = [
     {name: "QuickGo", kind: "Commerce and logistics", slug: "QUICKGO", color: "#0F766E", ic: "Q",
+     bar: "#0F766E", barInk: "#fff", bot: "#fff",
      desc: "Storefront, cart, Stripe checkout and order tracking across customer, worker and admin clients.", tech: ["Flutter", "Node.js", "MongoDB"], emu: true},
     {name: "WoSafe", kind: "Safety", slug: "wosafe", color: "#E11D48", ic: "W",
-     desc: "A women's safety app. One tap texts your location to trusted contacts, and on-device AI that hears a scream or \"bachao\" starts a 10-second countdown to the same alert. It also reads cab number plates offline and checks rooms for hidden cameras. SMS and sensors need the Android app; the web demo shows the screens.", tech: ["Flutter", "TensorFlow Lite", "ML Kit"]},
+     bar: "#fbf8ff", barInk: "#1d1530", bot: "#f7f4fc",
+     desc: "A women's safety app. One tap texts your location to trusted contacts, and on-device AI that hears a scream or \"bachao\" starts a 10-second countdown to the same alert. It also reads cab number plates offline and checks rooms for hidden cameras. SMS and sensors need the Android app; the web demo shows the screens.", tech: ["Flutter", "TensorFlow Lite", "ML Kit"], emu: true},
   ];
   const url = s => `https://shaurya-8055.github.io/${s}/`;
   const picker = document.getElementById("picker"), about = document.getElementById("about");
   const screen = document.getElementById("screen"), loader = document.getElementById("loader");
   const start = document.getElementById("start"), boot = document.getElementById("boot");
+  const phone = document.getElementById("phone"), clock = document.getElementById("sysClock");
   let cur = 0, running = false, timer;
+  const tick = () => { const d = new Date(); clock.textContent = (d.getHours() % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0"); };
+  tick(); setInterval(tick, 10000);
 
   picker.innerHTML = APPS.map((a, i) => `
     <button type="button" data-i="${i}" aria-pressed="${i === 0}">
@@ -671,10 +744,14 @@ addEventListener("scroll", () => topbar.classList.toggle("scrolled", scrollY > 8
     about.innerHTML = `<p>${a.desc}</p><div class="chips">${a.tech.map(t => `<span class="chip" style="background:#fff">${t}</span>`).join("")}</div>
       <div class="links" style="margin-top:.8rem"><a href="${url(a.slug)}" target="_blank" rel="noopener">Open ${a.name} full screen</a>${a.emu ? `<a href="${url(a.slug)}emulator.html" target="_blank" rel="noopener">Try it on iPhone, Android, iPad or desktop</a>` : ""}</div>`;
     boot.textContent = "Start " + a.name;
+    phone.style.setProperty("--bar", a.bar);
+    phone.style.setProperty("--bar-ink", a.barInk);
+    phone.style.setProperty("--bot", a.bot);
     if (running) run();
   }
   function run(){
     running = true;
+    phone.classList.add("on");  // idle screen keeps paper-coloured bars; app colours once it runs
     start.hidden = true;
     loader.classList.remove("off");
     loader.textContent = "Loading " + APPS[cur].name + "…";
@@ -716,12 +793,16 @@ addEventListener("scroll", () => topbar.classList.toggle("scrolled", scrollY > 8
   }, {rootMargin:'0px 0px -6% 0px', threshold:.08});
   document.querySelectorAll('[data-anim]').forEach(function(e){ io.observe(e); });
 
-  // doors: scroll-driven CSS where supported, observer everywhere else
-  if (!(CSS.supports && CSS.supports('animation-timeline','view()'))){
+  // doors: open in CSS by default; shut them here and swing each open once it
+  // is on screen (doors already in view open right away, staggered)
+  var corridor = document.querySelector('.corridor');
+  if (corridor){
+    corridor.classList.add('is-shut');
     var dio = new IntersectionObserver(function(es){
-      es.forEach(function(x){ if(x.isIntersecting){ x.target.setAttribute('data-open','true'); dio.unobserve(x.target); } });
-    }, {rootMargin:'0px 0px -18% 0px', threshold:.3});
-    document.querySelectorAll('.door').forEach(function(d){ dio.observe(d); });
+      var n = 0;
+      es.forEach(function(x){ if(x.isIntersecting){ x.target.style.setProperty('--d', (n++*90)+'ms'); x.target.setAttribute('data-open','true'); dio.unobserve(x.target); } });
+    }, {threshold:.5});
+    corridor.querySelectorAll('.door').forEach(function(d){ dio.observe(d); });
   }
 })();
 </script>
