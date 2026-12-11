@@ -362,7 +362,7 @@ html, body{overflow-x:clip}
       <a class="win" href="#synclock" style="--c:var(--peach); --s:rgba(154,68,33,.42); --i:3; left:56%; top:46%; rotate:-3deg">
         <div class="bar"><i></i><i></i><i></i></div>
         <div class="shot"><img src="synclock/shots/home.webp" alt="" loading="eager"></div>
-        <div class="cap"><b>SynClock</b><small>Android</small></div>
+        <div class="cap"><b>SynClock</b><small>live on Google Play</small></div>
       </a>
       <span class="hint">Drag the windows around. Click one to jump to it.</span>
     </div>
@@ -466,7 +466,7 @@ html, body{overflow-x:clip}
         <h3>QuickGo</h3>
         <p>E-commerce and on-demand services with three Flutter clients (customer, worker, admin) on Node.js and MongoDB: OTP sign-in, Stripe checkout, order tracking and push updates.</p>
         <div class="chips"><span class="chip">Flutter</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Stripe</span></div>
-        <div class="links"><a href="#apps" data-app="0">Try it below</a><a href="https://github.com/shaurya-8055/QUICKGO" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="links"><a href="#apps" data-app="0">Try it below</a><a href="https://shaurya-8055.github.io/QUICKGO/emulator.html" target="_blank" rel="noopener">Device emulator</a><a href="https://github.com/shaurya-8055/QUICKGO" target="_blank" rel="noopener">GitHub</a></div>
       </article>
       <article class="tile mid" id="ams" style="--c:var(--mint); --k:var(--mint-ink)">
         <span class="kind">Founder, live in production</span>
@@ -497,7 +497,7 @@ html, body{overflow-x:clip}
       </article>
 
       <article class="tile full" id="synclock" style="--c:var(--peach); --k:var(--peach-ink)">
-        <span class="kind">Solo product, Android, since Feb 2026</span>
+        <span class="kind">Solo product, live on Google Play</span>
         <div class="split">
           <div>
             <h3>SynClock</h3>
@@ -508,7 +508,7 @@ html, body{overflow-x:clip}
               <li>Rotating refresh tokens with replay detection, and 742 automated tests across 66 files.</li>
             </ul>
             <div class="chips" style="margin-top:1rem"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">NestJS</span><span class="chip">FCM</span><span class="chip">Gemini</span><span class="chip">RevenueCat</span></div>
-            <div class="links" style="margin-top:1rem"><a href="./synclock/">Product page</a><a href="https://github.com/shaurya-8055/synclock-app" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/shaurya-8055/synclock-app/releases/latest/download/SynClock.apk">Download the APK</a></div>
+            <div class="links" style="margin-top:1rem"><a href="./synclock/">Product page</a><a href="https://github.com/shaurya-8055/synclock-app" target="_blank" rel="noopener">GitHub</a><a href="https://play.google.com/store/apps/details?id=com.synclock.app" target="_blank" rel="noopener">Get it on Google Play</a></div>
           </div>
           <div class="phones"><img src="synclock/shots/home.webp" alt="SynClock home screen" loading="lazy"><img src="synclock/shots/teams.webp" alt="SynClock teams screen" loading="lazy"></div>
         </div>
@@ -648,15 +648,9 @@ addEventListener("scroll", () => topbar.classList.toggle("scrolled", scrollY > 8
 (() => {
   const APPS = [
     {name: "QuickGo", kind: "Commerce and logistics", slug: "QUICKGO", color: "#0F766E", ic: "Q",
-     desc: "Storefront, cart, Stripe checkout and order tracking across customer, worker and admin clients.", tech: ["Flutter", "Node.js", "MongoDB"]},
-    {name: "Adhyan", kind: "Education technology", slug: "adhyan", color: "#4F46E5", ic: "A",
-     desc: "A school app for students, parents, teachers and admins: timetables, homework, timed tests, attendance, fees and results on one shared backend. The demo stops at sign-in; accounts come from the school.", tech: ["Flutter", "Riverpod", "Node.js"]},
+     desc: "Storefront, cart, Stripe checkout and order tracking across customer, worker and admin clients.", tech: ["Flutter", "Node.js", "MongoDB"], emu: true},
     {name: "WoSafe", kind: "Safety", slug: "wosafe", color: "#E11D48", ic: "W",
-     desc: "A women's safety app with one-tap SOS alerts, live location sharing and an emergency resource directory.", tech: ["Flutter", "Maps", "FCM"]},
-    {name: "Expense Tracker", kind: "Personal finance", slug: "expense_tracker_app", color: "#059669", ic: "₹",
-     desc: "Daily spending with categorised expenses and visual breakdowns of where the money goes, synced to your account.", tech: ["Flutter", "Node.js", "PostgreSQL"]},
-    {name: "FauranFix", kind: "Service marketplace", slug: "fauranfix", color: "#D97706", ic: "F",
-     desc: "Connects homeowners with skilled professionals, from plumbing to same-day repairs.", tech: ["Flutter", "Firebase"]},
+     desc: "A women's safety app. One tap texts your location to trusted contacts, and on-device AI that hears a scream or \"bachao\" starts a 10-second countdown to the same alert. It also reads cab number plates offline and checks rooms for hidden cameras. SMS and sensors need the Android app; the web demo shows the screens.", tech: ["Flutter", "TensorFlow Lite", "ML Kit"]},
   ];
   const url = s => `https://shaurya-8055.github.io/${s}/`;
   const picker = document.getElementById("picker"), about = document.getElementById("about");
@@ -675,7 +669,7 @@ addEventListener("scroll", () => topbar.classList.toggle("scrolled", scrollY > 8
     const a = APPS[i];
     picker.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === i));
     about.innerHTML = `<p>${a.desc}</p><div class="chips">${a.tech.map(t => `<span class="chip" style="background:#fff">${t}</span>`).join("")}</div>
-      <div class="links" style="margin-top:.8rem"><a href="${url(a.slug)}" target="_blank" rel="noopener">Open ${a.name} full screen</a></div>`;
+      <div class="links" style="margin-top:.8rem"><a href="${url(a.slug)}" target="_blank" rel="noopener">Open ${a.name} full screen</a>${a.emu ? `<a href="${url(a.slug)}emulator.html" target="_blank" rel="noopener">Try it on iPhone, Android, iPad or desktop</a>` : ""}</div>`;
     boot.textContent = "Start " + a.name;
     if (running) run();
   }
