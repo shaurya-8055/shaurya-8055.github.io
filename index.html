@@ -406,6 +406,57 @@ html, body{overflow-x:clip}
   .door{scroll-snap-align:start}
 }
 
+/* ===== pinned corridor: the stage sticks while the doors slide past and the
+   little robot walks the floor, opening each door it reaches (desktop, motion OK) ===== */
+.corridor-floor{display:none}
+.door-end{display:none}
+.is-pinned .door-end{display:block; align-self:end}
+.door-end a{display:grid; place-content:center; gap:.4rem; text-align:center; width:clamp(12rem,17vw,15.5rem); height:clamp(14rem,30vh,19rem); border:3px dashed var(--ink-3); border-bottom:0;
+  border-radius:50% 50% 0 0 / 38% 38% 0 0; color:var(--ink); text-decoration:none; font:800 var(--step-1)/1.15 var(--display)}
+.door-end a span{font-size:1.6rem; color:var(--link); animation:w-bob .6s ease-in-out infinite alternate}
+.door-end a:hover{border-color:var(--link); color:var(--link)}
+.corridor-pin.is-pinned{position:relative}
+.is-pinned .corridor-stage{position:sticky; top:4.4rem; height:calc(100vh - 4.4rem); min-height:520px; display:flex; flex-direction:column; justify-content:center; overflow:hidden;
+  margin-inline:calc(50% - 50vw); padding-inline:calc(50vw - 50%)}
+.is-pinned .corridor-hint{margin:0 0 1.6rem}
+.is-pinned .corridor-track{will-change:transform}
+.is-pinned .corridor{display:flex; width:max-content; gap:clamp(2.6rem,6vw,5.5rem); margin:0; padding:0 40vw 0 2vw; align-items:end}
+.is-pinned .door__link{width:clamp(12rem,17vw,15.5rem); max-width:none}
+.is-pinned .door__frame{height:clamp(14rem,30vh,19rem)}
+.is-pinned .door__name{font-size:var(--step-1)}
+.is-pinned .door__meta{font-size:.82rem}
+.is-pinned .door__room-label{font-size:.95rem}
+.is-pinned .door__room-desc{font-size:.85rem}
+.is-pinned .corridor-floor{display:block; position:relative; height:4.2rem; margin-top:.55rem; margin-inline:calc(50% - 50vw);
+  background:repeating-linear-gradient(90deg, transparent 0 calc(9rem - 2px), #2a170e26 calc(9rem - 2px) 9rem), linear-gradient(#E3A762, #D18F4C);
+  border-top:3px solid var(--ink)}
+.walker{position:absolute; left:0; bottom:calc(100% - .6rem); width:80px; translate:var(--wx,8vw) 0; transition:translate .12s linear}
+.walker svg{display:block; overflow:visible}
+.walker.is-back svg{scale:-1 1}
+.w-body{animation:w-breathe 2.6s ease-in-out infinite; transform-origin:40px 74px}
+.w-eyes{animation:w-blink 4.2s infinite; transform-origin:40px 41px}
+.w-led{animation:w-led 1.6s ease-in-out infinite}
+.walker.is-walking .w-body{animation:w-bob .32s ease-in-out infinite alternate}
+.walker.is-walking .w-leg--f{animation:w-step .32s ease-in-out infinite alternate; transform-origin:46px 70px}
+.walker.is-walking .w-leg--b{animation:w-step .32s ease-in-out infinite alternate-reverse; transform-origin:34px 70px}
+@keyframes w-step{from{rotate:-22deg} to{rotate:22deg}}
+@keyframes w-bob{from{translate:0 0} to{translate:0 -4px}}
+@keyframes w-breathe{50%{scale:1 1.03}}
+@keyframes w-blink{0%,92%,100%{scale:1 1} 95%{scale:1 .1}}
+@keyframes w-led{50%{fill:#FFE29A}}
+
+/* ===== journey path: a dotted line that fills as you scroll, led by a paper plane ===== */
+.journey.is-drawn::before{background:repeating-linear-gradient(to bottom, #2a170e30 0 6px, transparent 6px 13px)}
+.jline{position:absolute; left:calc(5.9rem - 1.5px); top:.4rem; bottom:.4rem; width:3px; pointer-events:none}
+.jfill{position:absolute; inset:0 0 auto; height:var(--jh,0px); border-radius:3px; background:linear-gradient(var(--lilac-ink), var(--butter-ink), var(--rose-ink), var(--sky-ink), var(--peach-ink), var(--mint-ink))}
+.jmark{position:absolute; left:50%; top:var(--jh,0px); width:34px; height:34px; translate:-50% -50%; display:grid; place-items:center; border-radius:50%;
+  background:var(--paper); border:2.5px solid var(--ink); box-shadow:0 0 0 6px color-mix(in srgb, var(--link) 18%, transparent); z-index:2}
+.jmark svg{width:18px; height:18px; rotate:135deg}
+.journey.is-drawn li > time, .journey.is-drawn li > .ev{transition:opacity .4s ease}
+.journey.is-drawn li:not(.lit) > time, .journey.is-drawn li:not(.lit) > .ev{opacity:.32}
+.journey.is-drawn li.lit .ev::before{background:var(--dot); box-shadow:0 0 0 5px color-mix(in srgb, var(--dot) 22%, transparent); transition:background .3s, box-shadow .3s}
+@media (max-width:640px){ .jline{left:calc(.5rem - 1.5px)} .jmark{width:28px; height:28px} .journey.is-drawn li.lit::after{background:var(--dot)} }
+
 /* ===== section motion ===== */
 @keyframes stamp-in{0%{opacity:0; scale:1.7; rotate:calc(var(--tilt,0deg) - 16deg)} 55%{opacity:1; scale:.93} 75%{scale:1.03} 100%{opacity:1; scale:1; rotate:var(--tilt,0deg)}}
 @keyframes pop-up{0%{opacity:.5; translate:0 108%; scale:.92} 65%{opacity:1; scale:1.04} 100%{opacity:1; translate:0; scale:1}}
@@ -418,6 +469,7 @@ html, body{overflow-x:clip}
 @media (prefers-reduced-motion: reduce){
   [data-anim]{opacity:1 !important; animation:none !important}
   .door__leaf{animation:none !important; transform:rotateY(var(--door-open)) !important; transition:none !important}
+  .walker *{animation:none !important}
 }
 </style>
 </head>
@@ -526,8 +578,9 @@ html, body{overflow-x:clip}
       <p>Products I designed and built end to end, from the first screen to production.</p>
     </div>
 
-    <p class="corridor-hint">Six projects, six doors. Step through one to jump to its write-up.</p>
-    <ul class="corridor" aria-label="Projects"><li class="door" style="--door:var(--sky); --tilt:0.8deg">
+    <div class="corridor-pin" id="corridorPin"><div class="corridor-stage">
+      <p class="corridor-hint">Five projects, five doors. Keep scrolling to walk past them, or step through one to read its story.</p>
+    <div class="corridor-track"><ul class="corridor" aria-label="Projects"><li class="door" style="--door:var(--sky); --tilt:0.8deg">
         <a class="door__link" href="#travafa">
           <span class="door__plate"><span class="door__name">Travafa</span><span class="door__meta">Intern, since Dec 2025</span></span>
           <span class="door__frame"><span class="door__way">
@@ -559,14 +612,6 @@ html, body{overflow-x:clip}
             <span class="door__leaf"><span class="door__knob"></span></span>
           </span></span>
         </a>
-      </li><li class="door" style="--door:var(--rose); --tilt:0.8deg">
-        <a class="door__link" href="#sehat">
-          <span class="door__plate"><span class="door__name">Sehat Sathi</span><span class="door__meta">SIH 2025, lead</span></span>
-          <span class="door__frame"><span class="door__way">
-            <span class="door__room"><span class="door__room-label">telemedicine</span><span class="door__room-desc">Offline-first care for 173 villages</span></span>
-            <span class="door__leaf"><span class="door__knob"></span></span>
-          </span></span>
-        </a>
       </li><li class="door" style="--door:var(--butter); --tilt:-0.8deg">
         <a class="door__link" href="#quickgo">
           <span class="door__plate"><span class="door__name">QuickGo</span><span class="door__meta">First product, 2024</span></span>
@@ -575,11 +620,24 @@ html, body{overflow-x:clip}
             <span class="door__leaf"><span class="door__knob"></span></span>
           </span></span>
         </a>
-      </li></ul>
+      </li><li class="door-end"><a href="#travafa"><b>Read their stories</b><span aria-hidden="true">↓</span></a></li></ul></div>
+      <div class="corridor-floor"><div class="walker" aria-hidden="true"><svg viewBox="0 0 80 96" width="80" height="96">
+          <g class="w-leg w-leg--b"><path d="M34 70 L32 88" stroke="#2A170E" stroke-width="5" stroke-linecap="round"/><ellipse cx="31" cy="89" rx="6" ry="3.5" fill="#2A170E"/></g>
+          <g class="w-body">
+            <rect x="18" y="20" width="44" height="54" rx="22" fill="#C2552B" stroke="#2A170E" stroke-width="3"/>
+            <rect x="24" y="30" width="32" height="22" rx="10" fill="#FFF6E6" stroke="#2A170E" stroke-width="2.5"/>
+            <g class="w-eyes"><circle cx="34" cy="41" r="3" fill="#2A170E"/><circle cx="46" cy="41" r="3" fill="#2A170E"/></g>
+            <path d="M36 47 Q40 50 44 47" fill="none" stroke="#2A170E" stroke-width="2" stroke-linecap="round"/>
+            <path d="M40 20 L40 11" stroke="#2A170E" stroke-width="3" stroke-linecap="round"/><circle class="w-led" cx="40" cy="9" r="4" fill="#F5C86B" stroke="#2A170E" stroke-width="2.5"/>
+            <rect x="46" y="54" width="22" height="15" rx="3" fill="#DCE9EF" stroke="#2A170E" stroke-width="2.5" transform="rotate(-8 57 61)"/>
+          </g>
+          <g class="w-leg w-leg--f"><path d="M46 70 L48 88" stroke="#2A170E" stroke-width="5" stroke-linecap="round"/><ellipse cx="49" cy="89" rx="6" ry="3.5" fill="#2A170E"/></g>
+        </svg></div></div>
+    </div></div>
 
     <div class="work stack" id="workStack">
       <article class="tile big" id="travafa" style="--i:0; --c:var(--sky); --k:var(--sky-ink)">
-        <span class="no">01 / 06</span>
+        <span class="no">01 / 05</span>
         <span class="kind">Software engineer intern, design and frontend, since Dec 2025</span>
         <h3>Travafa and travafa.com</h3>
         <p>Build product surfaces across travafa.com and the Django backend pieces they rely on, in a remote team of eleven engineers.</p>
@@ -601,7 +659,7 @@ html, body{overflow-x:clip}
       </article>
 
       <article class="tile mid" id="ams" style="--i:1; --c:var(--mint); --k:var(--mint-ink)">
-        <span class="no">02 / 06</span>
+        <span class="no">02 / 05</span>
         <span class="kind">Founder, live in production</span>
         <h3>Army Medicine Supplier</h3>
         <p>An e-pharmacy for ECHS beneficiaries: photograph a prescription and ECHS card, a pharmacist verifies and quotes it, and medicines reach the door with live tracking, in English and Hindi.</p>
@@ -616,7 +674,7 @@ html, body{overflow-x:clip}
       </article>
 
       <article class="tile full" id="synclock" style="--i:2; --c:var(--peach); --k:var(--peach-ink)">
-        <span class="no">03 / 06</span>
+        <span class="no">03 / 05</span>
         <span class="kind">Solo product, live on Google Play</span>
         <div class="split">
           <div>
@@ -635,7 +693,7 @@ html, body{overflow-x:clip}
       </article>
 
       <article class="tile mid" id="snapfloat" style="--i:3; --c:var(--lilac); --k:var(--lilac-ink)">
-        <span class="no">04 / 06</span>
+        <span class="no">04 / 05</span>
         <span class="kind">Open source desktop app, version 1.2</span>
         <h3>SnapFloat</h3>
         <p>Screenshots that float, then disappear. A thumbnail floats in the corner; drag it into any app. Nothing piles up in your Screenshots folder unless you save it.</p>
@@ -648,21 +706,12 @@ html, body{overflow-x:clip}
         <div class="chips"><span class="chip">Python</span><span class="chip">Qt / PySide6</span><span class="chip">GNOME Shell</span><span class="chip">GStreamer</span><span class="chip">GitHub Actions</span></div>
         <div class="links"><a href="https://github.com/shaurya-8055/snapfloat" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/shaurya-8055/snapfloat/releases/latest" target="_blank" rel="noopener">Download for Linux or Windows</a></div>
       </article>
-
-      <article class="tile side" id="sehat" style="--i:4; --c:var(--rose); --k:var(--rose-ink)">
-        <span class="no">05 / 06</span>
-        <span class="kind">Smart India Hackathon 2025, team lead</span>
-        <h3>Sehat Sathi</h3>
-        <p>A telemedicine app for 173 villages around Nabha, built for a connection that appears for thirty seconds and vanishes: offline consultation records and flows designed for first-time smartphone users in their own language.</p>
-        <div class="facts"><div><strong>4th</strong><span>of 58 in the qualifier</span></div><div><strong>6</strong><span>teammates, 36 hours</span></div></div>
-        <div class="links"><a href="https://github.com/SIH2025PS18/QBIT012025" target="_blank" rel="noopener">GitHub</a></div>
-      </article>
-
-      <article class="tile side" id="quickgo" style="--i:5; --c:var(--butter); --k:var(--butter-ink)">
-        <span class="no">06 / 06</span>
+      <article class="tile side" id="quickgo" style="--i:4; --c:var(--butter); --k:var(--butter-ink)">
+        <span class="no">05 / 05</span>
         <span class="kind">First full product, 2024</span>
         <h3>QuickGo</h3>
         <p>E-commerce and on-demand services with three Flutter clients (customer, worker, admin) on Node.js and MongoDB: OTP sign-in, Stripe checkout, order tracking and push updates.</p>
+        <a class="media" href="https://shaurya-8055.github.io/QUICKGO/emulator.html" target="_blank" rel="noopener"><img src="img/quickgo-emulator.jpg" alt="QuickGo running in its in-browser device emulator, showing the login screen" loading="lazy" width="1280" height="800"></a>
         <div class="chips"><span class="chip">Flutter</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Stripe</span></div>
         <div class="links"><a href="#apps" data-app="0">Try it below</a><a href="https://shaurya-8055.github.io/QUICKGO/emulator.html" target="_blank" rel="noopener">Device emulator</a><a href="https://github.com/shaurya-8055/QUICKGO" target="_blank" rel="noopener">GitHub</a></div>
       </article>
@@ -678,16 +727,16 @@ html, body{overflow-x:clip}
     <ol class="journey">
       <li style="--dot:var(--lilac-ink)"><time>2023</time><div class="ev"><b>Started B.Tech CSE at IIIT Bhagalpur</b><p>CGPA 8.51. The coursework that shows up in the work: DSA, DBMS, operating systems, networks, software engineering.</p></div></li>
       <li style="--dot:var(--butter-ink)"><time>2024</time><div class="ev"><b>Shipped QuickGo, my first full product</b><p>Three clients and a backend, with payments and role-based access.</p></div></li>
-      <li style="--dot:var(--rose-ink)"><time>2025</time><div class="ev"><b>Led a team at Smart India Hackathon</b><p>Sehat Sathi, a telemedicine app for rural Punjab: 4th of 58 in the qualifier, 6th overall.</p></div></li>
+      <li style="--dot:var(--rose-ink)"><time>2025</time><div class="ev"><b>Led a team at Smart India Hackathon</b><p>Led a team of six: 4th of 58 in the qualifier, 6th overall.</p></div></li>
       <li style="--dot:var(--sky-ink)"><time>2025</time><div class="ev"><b>Joined Travafa as a software engineer intern</b><p>Design and frontend for travafa.com and the apps, plus a Go payment service.</p>
         <details><summary>What I did there</summary><ul>
           <li>Closed two money-correctness bugs before release after auditing the wallet ledger.</li>
-          <li>Built the payment service in Go in three weeks: protobuf, Razorpay webhooks, an outbox worker on Pub/Sub, gRPC and an admin API.</li>
+          <li>Proposed a shared payment service in Go and built its core: protobuf, Razorpay webhooks, an outbox worker on Pub/Sub, gRPC and an admin API.</li>
           <li>Shipped the app's read-only offline layer and fixed sync tripping the server's rate limiter.</li>
           <li>Drove a design-system consolidation and ran UX audits across 102 pages and 397 components.</li>
           <li>Led a JavaScript to TypeScript migration of the professional dashboard.</li>
         </ul></details></div></li>
-      <li style="--dot:var(--peach-ink)"><time>2026</time><div class="ev"><b>Built SynClock, solo</b><p>An Android reminder app for families and teams, from parser to backend to Play-ready release.</p></div></li>
+      <li style="--dot:var(--peach-ink)"><time>2026</time><div class="ev"><b>Built SynClock, solo</b><p>An Android reminder app for you, your friends, family and teams, from parser to backend to a live Play Store release.</p></div></li>
       <li style="--dot:var(--mint-ink)"><time>2026</time><div class="ev"><b>Founded Army Medicine Supplier</b><p>A live e-pharmacy for ECHS beneficiaries, built and run end to end.</p></div></li>
       <li style="--dot:var(--lilac-ink)"><time>2026</time><div class="ev"><b>Released SnapFloat as open source</b><p>A desktop screenshot tool for Linux and Windows, with a GNOME Shell extension and tested release builds.</p></div></li>
       <li style="--dot:var(--ink-3)"><time>2027</time><div class="ev"><b>Graduating in May</b><p>Looking for software engineering and product design roles, especially correctness-critical systems with an interface a real person has to use.</p></div></li>
@@ -829,6 +878,68 @@ html, body{overflow-x:clip}
   addEventListener("resize", () => { place(); update(); });
   addEventListener("load", () => { place(); update(); });
   place(); update();
+})();
+
+/* pinned corridor: vertical scroll slides the doors sideways; the robot walks
+   the floor and each door swings open as the robot reaches it */
+(() => {
+  const pin = document.getElementById("corridorPin");
+  if (!pin || innerWidth <= 600 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const stage = pin.querySelector(".corridor-stage"), track = pin.querySelector(".corridor-track");
+  const doors = [...pin.querySelectorAll(".door")], walker = pin.querySelector(".walker");
+  pin.classList.add("is-pinned");
+  pin.querySelector(".corridor").classList.add("is-shut");
+  let travel = 0, last = 0, idle;
+  const size = () => {
+    travel = Math.max(0, track.scrollWidth - stage.clientWidth * 0.62);
+    pin.style.height = (stage.offsetHeight + travel) + "px";
+  };
+  const update = () => {
+    const r = pin.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, pin.offsetHeight - stage.offsetHeight)));
+    track.style.transform = `translateX(${-p * travel}px)`;
+    const sw = stage.clientWidth, wx = sw * (0.06 + 0.5 * p);
+    walker.style.setProperty("--wx", wx + "px");
+    const robot = stage.getBoundingClientRect().left + wx + 60;
+    doors.forEach(d => {
+      const b = d.getBoundingClientRect();
+      d.toggleAttribute("data-open", b.left + b.width * 0.35 < robot);
+    });
+    if (p !== last) {
+      walker.classList.toggle("is-back", p < last);
+      walker.classList.add("is-walking");
+      clearTimeout(idle); idle = setTimeout(() => walker.classList.remove("is-walking"), 160);
+      last = p;
+    }
+  };
+  let ticking = false;
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, {passive: true});
+  addEventListener("resize", () => { size(); update(); });
+  addEventListener("load", () => { size(); update(); });
+  size(); update();
+})();
+
+/* journey: the dotted line fills as you scroll, a paper plane leads, and each
+   milestone lights up once the plane passes its dot */
+(() => {
+  const j = document.querySelector(".journey");
+  if (!j || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  j.classList.add("is-drawn");
+  const line = document.createElement("span");
+  line.className = "jline"; line.setAttribute("aria-hidden", "true");
+  line.innerHTML = '<span class="jfill"></span><span class="jmark"><svg viewBox="0 0 24 24"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="#C2552B" stroke="#2A170E" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.3 13.7 21 3" stroke="#2A170E" stroke-width="1.6"/></svg></span>';
+  j.appendChild(line);
+  const items = [...j.children].filter(e => e.tagName === "LI");
+  const update = () => {
+    const r = line.getBoundingClientRect();
+    const h = Math.min(r.height, Math.max(0, innerHeight * 0.6 - r.top));
+    line.style.setProperty("--jh", h + "px");
+    items.forEach(li => li.classList.toggle("lit", li.getBoundingClientRect().top + 12 - r.top <= h));
+  };
+  let ticking = false;
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, {passive: true});
+  addEventListener("resize", update);
+  update();
 })();
 
 /* top bar gets a hairline once you scroll */
@@ -1017,7 +1128,7 @@ addEventListener("scroll", () => topbar.classList.toggle("scrolled", scrollY > 8
   // doors: open in CSS by default; shut them here and swing each open once it
   // is on screen (doors already in view open right away, staggered)
   var corridor = document.querySelector('.corridor');
-  if (corridor){
+  if (corridor && !corridor.closest('.is-pinned')){
     corridor.classList.add('is-shut');
     var dio = new IntersectionObserver(function(es){
       var n = 0;
