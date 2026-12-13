@@ -817,9 +817,9 @@ html, body{overflow-x:clip}
       <h1 class="name"><span>Shaurya</span><span>Shakya</span></h1>
       <p class="term" aria-label="Terminal: git push origin main"><span class="term-p" aria-hidden="true">shaurya@iiit:~$</span><span class="term-cmd" id="termCmd" aria-hidden="true">git push origin main</span><span class="caret" aria-hidden="true"></span></p>
       <p class="line">I design the interface, then build it.</p>
-      <p class="intro">I take products from the first sketch to production: travafa.com's interface from zero, a Go payment service, an offline-first sync layer, a live e-pharmacy I founded, and open source tools like SnapFloat.</p>
+      <p class="intro">I take products from the first sketch to production: much of travafa.com's interface, the core of a Go payment service, an offline-first sync layer, a live e-pharmacy I founded, and open source tools like SnapFloat.</p>
       <ul class="proof">
-        <li><b>645</b><span>commits across 8 repos at Travafa</span></li>
+        <li><b>682</b><span>commits across 8 repos at Travafa</span></li>
         <li><b>76K</b><span>search impressions for my e-pharmacy in 3 months</span></li>
         <li><b>4th</b><span>of 58 in the Smart India Hackathon 2025 qualifier</span></li>
       </ul>
@@ -862,7 +862,7 @@ html, body{overflow-x:clip}
             </svg>
           </div>
         </div>
-        <div class="cap"><b>travafa.com</b><small>interface built from zero</small></div>
+        <div class="cap"><b>travafa.com</b><small>Explore, trips and the 3D globe</small></div>
       </a>
       <a class="win" href="#ams" style="--c:var(--mint); --s:rgba(31,107,74,.45); --i:1; left:50%; top:0%; rotate:3deg">
         <div class="bar"><i></i><i></i><i></i></div>
@@ -989,21 +989,21 @@ html, body{overflow-x:clip}
         <span class="no">01 / 05</span>
         <span class="kind">Software engineer intern, design and frontend, since Dec 2025</span>
         <h3>Travafa and travafa.com</h3>
-        <p>Build product surfaces across travafa.com and the Django backend pieces they rely on, in a remote team of eleven engineers.</p>
+        <p>Build product surfaces across travafa.com and the Flutter app, plus the Django and Go backend pieces they rely on, in a remote team of eleven engineers.</p>
         <ul>
-          <li>Designed and built Explore, Profile, Friends, group chat, AI and manual trip creation, itineraries, Group Travel and Transfers, on a shared component library.</li>
+          <li>On travafa.com, designed and built Explore, Profile, trip chat, AI and manual trip creation, itineraries and Group Travel, and moved the home, product pages and transfers onto the shared design system.</li>
           <li>The interactive 3D globe, the product's signature surface: route arcs, journal pins and lit countries.</li>
-          <li>Proposed one shared payment service in Go to replace Razorpay code copied across five services, then built its core: Razorpay webhooks, a transactional outbox on Pub/Sub and an authenticated gRPC server.</li>
-          <li>Found and closed two money-correctness bugs in the wallet ledger before release, and shipped the app's offline layer.</li>
-          <li>Designed the AI-assistant layer: an MCP connector with OAuth 2.1 and server-signed quotes, so one deployment could serve any compliant assistant. Review caught two launch-blocking defects before release.</li>
+          <li>Built the core of a shared Go payment service that brings Razorpay, until then handled separately in five repos, into one place: Razorpay webhooks, a transactional outbox on Pub/Sub and an authenticated gRPC server.</li>
+          <li>Audited the wallet ledger and closed two money-correctness bugs before release: a refund that could double-credit an order, and a reversal worker that was built but never started.</li>
+          <li>In the Flutter app, shipped the read-only offline layer and fixed sync tripping the server's rate limiter.</li>
         </ul>
         <div class="facts">
-          <div><strong>645</strong><span>commits across 8 repos</span></div>
-          <div><strong>337</strong><span>commits on travafa.com</span></div>
-          <div><strong>87</strong><span>Python files in the backend</span></div>
+          <div><strong>682</strong><span>commits across 8 repos</span></div>
+          <div><strong>374</strong><span>commits on travafa.com</span></div>
+          <div><strong>90</strong><span>Python files in the backend</span></div>
           <div><strong>2</strong><span>app stores shipped</span></div>
         </div>
-        <div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Go</span><span class="chip">gRPC</span><span class="chip">Flutter</span><span class="chip">NestJS</span><span class="chip">MCP</span></div>
+        <div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Django</span><span class="chip">Go</span><span class="chip">gRPC</span><span class="chip">Flutter</span></div>
         <div class="links"><a href="https://travafa.com" target="_blank" rel="noopener">Visit travafa.com</a><a href="https://play.google.com/store/apps/details?id=com.letztrip.app" target="_blank" rel="noopener">Play Store</a><a href="https://apps.apple.com/us/app/travafa/id6670797525" target="_blank" rel="noopener">App Store</a></div>
       </article>
 
@@ -1099,9 +1099,9 @@ html, body{overflow-x:clip}
       <li style="--dot:var(--sky-ink)"><time>2025</time><div class="ev"><b>Joined Travafa as a software engineer intern</b><p>Design and frontend for travafa.com and the apps, plus a Go payment service.</p>
         <details><summary>What I did there</summary><ul>
           <li>Closed two money-correctness bugs before release after auditing the wallet ledger.</li>
-          <li>Proposed a shared payment service in Go and built its core: protobuf, Razorpay webhooks, an outbox worker on Pub/Sub, gRPC and an admin API.</li>
+          <li>Built the core of the shared Go payment service: protobuf, Razorpay webhooks, an outbox worker on Pub/Sub, gRPC and an admin API.</li>
           <li>Shipped the app's read-only offline layer and fixed sync tripping the server's rate limiter.</li>
-          <li>Drove a design-system consolidation and ran UX audits across 102 pages and 397 components.</li>
+          <li>Moved the home, product pages, globe and transfers onto the shared design system.</li>
           <li>Led a JavaScript to TypeScript migration of the professional dashboard.</li>
         </ul></details></div></li>
       <li style="--dot:var(--peach-ink)"><time>2026</time><div class="ev"><b>Built SynClock, solo</b><p>An Android reminder app for you, your friends, family and teams, from parser to backend to a live Play Store release.</p></div></li>
@@ -1531,7 +1531,7 @@ addEventListener("scroll", () => topbar.classList.toggle("scrolled", scrollY > 8
      bar: "#fbf8ff", barInk: "#1d1530", bot: "#f7f4fc",
      desc: "A women's safety app. One tap texts your location to trusted contacts, and on-device AI that hears a scream or \"bachao\" starts a 10-second countdown to the same alert. It also reads cab number plates offline and checks rooms for hidden cameras. SMS and sensors need the Android app; the web demo shows the screens.", tech: ["Flutter", "TensorFlow Lite", "ML Kit"], emu: true},
     {name: "SynClock", kind: "Live on Google Play", color: "#155491", icImg: "synclock/logo192.png", bot: "#fff", play: PLAY, page: "./synclock/",
-     desc: "Family reminders with accountability. Type or say a line and it becomes an exact alarm; share it with family and hear back when it's done. Screenshots from the Android app.", tech: ["Flutter", "NestJS", "Gemini"],
+     desc: "Reminders with accountability. Type or say a line and it becomes an exact alarm; share it with friends, family or a team and hear back when it's done. Screenshots from the Android app.", tech: ["Flutter", "NestJS", "Gemini"],
      shots: [shot("home", "#155491", "#fff"), shot("plan", "#16703f", "#fff"), shot("teams", "#8e3e15", "#fff"), shot("team-activity", "#8e3e15", "#fff"),
              shot("voice", "#fff", "#111"), shot("tiko", "#fff", "#111"), shot("settings", "#15548f", "#fff"), shot("home-dark", "#0c2a46", "#fff")]},
     {name: "Oddigo", kind: "Home repairs, Delhi NCR", color: "#E9B949", icInk: "#14100d", ic: "O", bot: "#14100d", site: "https://oddigo-self.vercel.app/",
