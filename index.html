@@ -86,6 +86,27 @@ p{margin:0 0 1em; max-width:68ch}
 .open{display:inline-flex; align-items:center; gap:.55rem; margin-top:1.1rem; font-size:var(--step--1); color:var(--mint-ink); font-weight:600}
 .open::before{content:""; width:9px; height:9px; border-radius:50%; background:#2FB777; box-shadow:0 0 0 4px var(--mint)}
 
+/* CS flavour: a live terminal line, drifting code glyphs, a code window in the pile */
+.term{display:inline-flex; align-items:center; gap:.55rem; max-width:100%; margin:1.1rem 0 0; padding:.5rem .85rem; border-radius:12px; background:#1d1410; color:#FFF1DF;
+  border:2px solid var(--ink); box-shadow:var(--pop); font:600 clamp(.74rem,.66rem + .35vw,.95rem)/1.2 ui-monospace, Menlo, Consolas, monospace; white-space:nowrap; overflow:hidden}
+.term-p{color:#7CE38B}
+.term-cmd{white-space:pre}
+.caret{flex:none; width:.55em; height:1.15em; background:#F5C86B; animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.glyphs{position:absolute; inset:0; z-index:-1; pointer-events:none}
+.glyphs span{position:absolute; left:var(--x); top:var(--y); font:800 clamp(.95rem,1.6vw,1.45rem)/1 ui-monospace, Menlo, Consolas, monospace; color:var(--link); opacity:.16;
+  rotate:var(--r,0deg); white-space:nowrap; animation:glyph 8s ease-in-out var(--d) infinite}
+@keyframes glyph{50%{translate:0 -14px; opacity:.28}}
+@media (max-width:900px){ .glyphs span:nth-child(n+6){display:none} }
+.win.code{--c:#1d1410; width:min(280px,48%); color:#F3E2CF; padding-bottom:.55rem}
+.win.code .bar{align-items:center}
+.win.code .bar i{background:#ffffff2e}
+.win.code .fname{margin-left:auto; font:600 .7rem/1 ui-monospace, Menlo, monospace; color:#BFA690}
+.win.code pre{margin:0; padding:.7rem .8rem; border-radius:11px; background:#120d0a; font:600 clamp(.56rem,.85vw,.74rem)/1.6 ui-monospace, Menlo, Consolas, monospace; white-space:pre; overflow:hidden}
+.tk-k{color:#FF8A65} .tk-s{color:#9BE28F} .tk-b{color:#F5C86B} .tk-c{color:#8a7a6e; font-style:italic}
+.open{font-family:ui-monospace, Menlo, Consolas, monospace; font-size:.8rem; letter-spacing:-.01em}
+@media (max-width:600px){ .win.code{width:60%; left:20% !important} }
+
 /* the pile of floating windows: drag them around */
 .pile{position:relative; height:clamp(360px, 38vw, 490px); touch-action:none; user-select:none}
 .pile .hint{position:absolute; left:.3rem; bottom:-1.9rem; font:400 var(--step--1)/1.3 var(--hand); color:var(--ink-2)}
@@ -714,12 +735,18 @@ html, body{overflow-x:clip}
 <main>
 <div class="wrap">
   <div class="hero">
+    <div class="glyphs" aria-hidden="true">
+      <span style="--x:45%; --y:3%; --d:0s; --r:-8deg">{ }</span><span style="--x:93%; --y:-2%; --d:1.5s">&lt;/&gt;</span><span style="--x:48%; --y:46%; --d:3s; --r:6deg">=&gt;</span>
+      <span style="--x:84%; --y:93%; --d:.8s">O(log n)</span><span style="--x:-3%; --y:-4%; --d:2.2s; --r:5deg">git</span><span style="--x:47%; --y:86%; --d:4s">λ</span>
+      <span style="--x:66%; --y:-3%; --d:2.8s; --r:-5deg">0 1 1 0</span><span style="--x:99%; --y:52%; --d:1.1s">[ ]</span><span style="--x:30%; --y:101%; --d:3.6s; --r:7deg">&amp;&amp;</span>
+    </div>
     <div>
       <div class="hello">
         <img src="img/shaurya.jpg" alt="Shaurya Shakya" width="52" height="52">
         <span><b>Software engineer and product designer</b>B.Tech CSE at IIIT Bhagalpur, graduating 2027</span>
       </div>
       <h1 class="name"><span>Shaurya</span><span>Shakya</span></h1>
+      <p class="term" aria-label="Terminal: git push origin main"><span class="term-p" aria-hidden="true">shaurya@iiit:~$</span><span class="term-cmd" id="termCmd" aria-hidden="true">git push origin main</span><span class="caret" aria-hidden="true"></span></p>
       <p class="line">I design the interface, then build it.</p>
       <p class="intro">I take products from the first sketch to production: travafa.com's interface from zero, a Go payment service, an offline-first sync layer, a live e-pharmacy I founded, and open source tools like SnapFloat.</p>
       <ul class="proof">
@@ -777,6 +804,16 @@ html, body{overflow-x:clip}
         <div class="bar"><i></i><i></i><i></i></div>
         <div class="shot"><img src="https://raw.githubusercontent.com/shaurya-8055/snapfloat/main/docs/demo.gif" alt="" loading="lazy"></div>
         <div class="cap"><b>SnapFloat</b><small>open source, v1.2</small></div>
+      </a>
+      <a class="win code" href="#passport" style="--s:rgba(42,23,14,.6); --i:4; left:29%; top:27%; rotate:-2deg; z-index:2">
+        <div class="bar"><i></i><i></i><i></i><span class="fname">about.ts</span></div>
+        <pre><span class="tk-c">// the short version</span>
+<span class="tk-k">const</span> me = {
+  role: <span class="tk-s">"full-stack"</span>,
+  stack: [<span class="tk-s">"Next"</span>,<span class="tk-s">"Go"</span>,<span class="tk-s">"Flutter"</span>],
+  designs: <span class="tk-b">true</span>,
+  ships: <span class="tk-b">true</span>,
+};</pre>
       </a>
       <a class="win" href="#synclock" style="--c:var(--peach); --s:rgba(154,68,33,.42); --i:3; left:56%; top:46%; rotate:-3deg">
         <div class="bar"><i></i><i></i><i></i></div>
@@ -1328,6 +1365,22 @@ html, body{overflow-x:clip}
     count.textContent = n;
     empty.hidden = n > 0;
   });
+})();
+
+/* hero terminal: type a command, pause, erase, next */
+(() => {
+  const el = document.getElementById("termCmd");
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cmds = ["git push origin main", "npm test  \u2713 742 passing", "design --then build", "flutter build apk --release", "go run ./payments", "deploy --prod  \u25CF live"];
+  let i = 0, n = cmds[0].length, del = true;
+  const tick = () => {
+    const c = cmds[i];
+    if (del) { n--; if (n <= 0) { del = false; i = (i + 1) % cmds.length; } }
+    else { n++; if (n >= cmds[i].length) { del = true; el.textContent = cmds[i]; return setTimeout(tick, 1900); } }
+    el.textContent = cmds[i].slice(0, Math.max(0, n));
+    setTimeout(tick, del ? 28 : 55 + Math.random() * 45);
+  };
+  setTimeout(tick, 2200);
 })();
 
 /* top bar gets a hairline once you scroll */
