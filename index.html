@@ -90,7 +90,7 @@ p{margin:0 0 1em; max-width:68ch}
 .term{display:inline-flex; align-items:center; gap:.55rem; max-width:100%; margin:1.1rem 0 0; padding:.5rem .85rem; border-radius:12px; background:#1d1410; color:#FFF1DF;
   border:2px solid var(--ink); box-shadow:var(--pop); font:600 clamp(.74rem,.66rem + .35vw,.95rem)/1.2 ui-monospace, Menlo, Consolas, monospace; white-space:nowrap; overflow:hidden}
 .term-p{color:#7CE38B}
-.term-cmd{white-space:pre}
+.term-cmd{white-space:pre; min-width:28ch}
 .caret{flex:none; width:.55em; height:1.15em; background:#F5C86B; animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
 .glyphs{position:absolute; inset:0; z-index:-1; pointer-events:none}
@@ -108,15 +108,16 @@ p{margin:0 0 1em; max-width:68ch}
 @media (max-width:600px){ .win.code{width:60%; left:20% !important} }
 
 .hero-copy{grid-row:1 / span 2}
-.pile-foot{grid-column:2; display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:.2rem}
+.pile-foot{grid-column:2; display:flex; align-items:center; justify-content:center; gap:clamp(1rem,3vw,2.5rem); margin-top:.2rem}
 .pile-foot .hint{max-width:19ch; font:400 var(--step--1)/1.35 var(--hand); color:var(--ink-2)}
 .pile-foot .desk{flex:none; width:clamp(150px,15vw,200px); height:auto; overflow:visible}
 @media (max-width:900px){ .hero-copy{grid-row:auto} .pile-foot{grid-column:auto} }
 
 /* a second duck paces the bottom of the hero, turning at each end */
-.walker.hduck{left:0; bottom:-.4rem; width:62px; translate:none; transition:none; z-index:3; cursor:pointer; animation:hduck-x 26s linear infinite}
+.walker.hduck{--end:calc(50% - 90px); left:0; bottom:-.4rem; width:62px; translate:none; transition:none; z-index:3; cursor:pointer; animation:hduck-x 26s linear infinite}
 .walker.hduck svg{width:62px; height:auto; animation:hduck-face 26s steps(1) infinite}
-@keyframes hduck-x{0%{left:0} 46%{left:calc(100% - 62px)} 50%{left:calc(100% - 62px)} 96%{left:0} 100%{left:0}}
+@keyframes hduck-x{0%{left:0} 46%{left:var(--end)} 50%{left:var(--end)} 96%{left:0} 100%{left:0}}
+@media (max-width:900px){ .walker.hduck{--end:calc(100% - 62px)} .hero{padding-bottom:5.5rem} }
 @keyframes hduck-face{0%{scale:1 1} 48%{scale:-1 1} 98%{scale:1 1}}
 .quack{position:absolute; left:50%; bottom:100%; translate:-50% -4px; padding:.25rem .55rem; border-radius:8px; background:#1d1410; color:#7CE38B; border:2px solid var(--ink);
   font:700 .72rem/1 ui-monospace, Menlo, Consolas, monospace; white-space:nowrap; opacity:0; scale:.6; transition:opacity .2s, scale .25s var(--ease-pounce); pointer-events:none}
