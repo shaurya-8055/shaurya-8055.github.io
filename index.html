@@ -593,6 +593,90 @@ html, body{overflow-x:clip}
   .how-shot{display:block; width:min(230px,70%); height:auto; align-self:flex-start; border-radius:26px; border:7px solid #1d1410; box-shadow:0 20px 36px -18px rgba(42,23,14,.6); margin-top:.4rem}
 }
 
+/* ===== engineer's passport ===== */
+.pp-band{margin-inline:calc(50% - 50vw); padding:clamp(3.5rem,7vw,6rem) calc(50vw - 50%); margin-top:clamp(4rem,8vw,6rem);
+  background:linear-gradient(#F2BA6E, #C9763E)}
+.passport{display:grid; grid-template-columns:1fr 1.25fr; max-width:1060px; margin-inline:auto; padding:14px; border-radius:26px; background:#9C4A22;
+  border:3px solid var(--ink); box-shadow:0 10px 0 var(--ink), 0 40px 60px -30px rgba(42,23,14,.6); rotate:-1deg}
+.pp-page{position:relative; background:#FFF8EC; border:2.5px solid var(--ink); padding:clamp(1.4rem,3vw,2.4rem);
+  background-image:radial-gradient(circle at 50% 50%, #f3e4cc 0 1.2px, transparent 1.6px); background-size:16px 16px}
+.pp-left{border-radius:16px 4px 4px 16px; border-right-width:1.5px; box-shadow:inset -18px 0 24px -18px rgba(42,23,14,.35)}
+.pp-right{border-radius:4px 16px 16px 4px; border-left-width:1.5px; box-shadow:inset 18px 0 24px -18px rgba(42,23,14,.35)}
+.pp-kicker{margin:0; font:600 1.15rem/1 var(--hand); color:var(--link)}
+.pp-left h2{margin:.5rem 0 1.4rem; font-size:var(--step-3); line-height:.95; letter-spacing:-.025em}
+.pp-id{display:flex; gap:1rem; align-items:flex-start}
+.pp-photo{flex:none; width:96px; height:120px; object-fit:cover; border-radius:8px; border:2px solid var(--ink); filter:sepia(.25) saturate(.9)}
+.pp-data{margin:0; display:grid; gap:.45rem}
+.pp-data dt{font-size:.68rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3)}
+.pp-data dd{margin:0; font-weight:600; color:var(--ink); line-height:1.25}
+.pp-mrz{margin:1.6rem 0 0; font:600 clamp(.6rem,1.15vw,.8rem)/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing:.12em; color:#8a6b5c; overflow-wrap:anywhere}
+.pp-duck{position:absolute; right:.6rem; bottom:4.2rem; rotate:6deg}
+.stamps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem 1rem; justify-items:center}
+.stamp{display:grid; justify-items:center; gap:.55rem; text-align:center}
+.stamp-mark{display:grid; place-content:center; justify-items:center; gap:.3rem; width:8.4rem; aspect-ratio:1; padding:.8rem; border:3px solid var(--sc); border-radius:50%;
+  outline:1.5px dashed var(--sc); outline-offset:-9px; color:var(--sc); rotate:var(--r); opacity:.88; mix-blend-mode:multiply}
+.stamp-mark.rect{border-radius:12px; aspect-ratio:1.3}
+.stamp-mark.oval{aspect-ratio:1.45; border-radius:50%}
+.stamp-mark.dots{border-style:dotted; border-width:4px}
+.stamp-mark.double{border-style:double; border-width:6px; outline:0}
+.stamp-mark svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.stamp-mark b{font:800 .98rem/1.05 var(--display); letter-spacing:-.01em; text-transform:none}
+.stamp-cap{font-size:.8rem; line-height:1.35; color:var(--ink-2); max-width:15ch}
+.passport.js .stamp:not(.in) .stamp-mark{opacity:0; scale:1.9}
+.passport.js .stamp:not(.in) .stamp-cap{opacity:0}
+.stamp.in .stamp-mark{animation:stamp-press .5s var(--ease-pounce) var(--dl,0ms) both}
+.stamp.in .stamp-cap{transition:opacity .4s ease calc(var(--dl,0ms) + .25s)}
+@keyframes stamp-press{0%{opacity:0; scale:1.9} 55%{opacity:.95; scale:.9} 100%{opacity:.88; scale:1}}
+@media (max-width:860px){
+  .passport{grid-template-columns:1fr; rotate:0deg}
+  .pp-left{border-radius:16px 16px 4px 4px; border-right-width:2.5px; border-bottom-width:1.5px; box-shadow:inset 0 -18px 24px -18px rgba(42,23,14,.35)}
+  .pp-right{border-radius:4px 4px 16px 16px; border-left-width:2.5px; border-top-width:1.5px; box-shadow:inset 0 18px 24px -18px rgba(42,23,14,.35)}
+  .pp-duck{display:none}
+  .stamps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stamp-mark{width:7.6rem}
+}
+
+/* ===== recruiter Q&A corkboard ===== */
+.qa{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr); gap:clamp(2rem,5vw,4rem); align-items:start; margin-top:clamp(4rem,8vw,6rem)}
+.qa-side{position:sticky; top:6rem; display:grid; gap:.8rem; justify-items:start}
+.qa-side h2{font-size:var(--step-3); line-height:.92; letter-spacing:-.025em}
+.qa-side > p{margin:0; color:var(--ink-2)}
+.qa-label{margin-top:.6rem; font:600 1.05rem/1 var(--hand); color:var(--link)}
+.qa-search{display:flex; align-items:center; gap:.5rem; width:100%; max-width:22rem; padding:.55rem .9rem; border:2px solid var(--ink); border-radius:99px; background:#fff; box-shadow:var(--pop)}
+.qa-search svg{width:18px; height:18px; flex:none; fill:none; stroke:var(--ink-2); stroke-width:2.4; stroke-linecap:round}
+.qa-search input{flex:1; min-width:0; border:0; outline:0; background:none; font:inherit; font-size:var(--step--1); color:var(--ink)}
+.qa-search:focus-within{outline:3px solid color-mix(in srgb, var(--link) 40%, transparent); outline-offset:2px}
+.qa-count{margin:0; font-size:var(--step--1); font-weight:700; color:var(--ink-2)}
+.qa-duck{margin:.4rem 0 .2rem}
+.board{position:relative; display:grid; gap:1rem; padding:clamp(1.4rem,3vw,2.4rem) clamp(1rem,3vw,2.4rem); border-radius:18px; border:3px solid var(--ink);
+  background:radial-gradient(#a8743f 1px, transparent 1.5px) 0 0/9px 9px, radial-gradient(#e0b27a 1px, transparent 1.5px) 4px 5px/11px 11px, #C99560;
+  box-shadow:inset 0 0 0 10px #8B4A26, inset 0 0 0 12px var(--ink), inset 0 0 40px rgba(42,23,14,.35), 0 8px 0 var(--ink)}
+.note{position:relative; width:min(100%,34rem); padding:0; background:#FFFBF2; border:2px solid var(--ink); border-radius:4px 4px 4px 14px;
+  box-shadow:0 6px 12px -6px rgba(42,23,14,.5); rotate:var(--r); transition:rotate .25s var(--ease-silk), translate .25s var(--ease-silk)}
+.note:nth-child(even){margin-left:auto; margin-right:clamp(0rem,3vw,2rem)}
+.note:nth-child(odd){margin-left:clamp(0rem,2vw,1.4rem)}
+.note::before{content:""; position:absolute; top:-9px; left:50%; translate:-50% 0; width:14px; height:14px; border-radius:50%; background:var(--pin);
+  border:2px solid var(--ink); box-shadow:inset -3px -3px 0 rgba(0,0,0,.18); z-index:1}
+.note::after{content:""; position:absolute; right:-2px; bottom:-2px; width:18px; height:18px; background:linear-gradient(135deg, #f1e3c8 50%, #C99560 50%);
+  border-left:2px solid var(--ink); border-top:2px solid var(--ink); border-radius:4px 0 0 0}
+.note:hover, .note[open]{rotate:0deg; translate:0 -2px}
+.note summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.95rem 1.2rem; font:700 var(--step-0)/1.25 var(--display); color:var(--ink)}
+.note summary::-webkit-details-marker{display:none}
+.note summary::after{content:""; flex:none; width:.55rem; height:.55rem; border-right:2px solid var(--ink-2); border-bottom:2px solid var(--ink-2); rotate:45deg; translate:0 -2px; transition:rotate .25s}
+.note[open] summary::after{rotate:225deg; translate:0 2px}
+.note summary:focus-visible{outline:3px solid var(--link); outline-offset:3px; border-radius:4px}
+.note p{margin:0; padding:0 1.6rem 1.1rem 1.2rem; color:var(--ink-2); line-height:1.55}
+.note p a{color:var(--link)}
+.note[open] p{animation:note-open .35s var(--ease-silk)}
+@keyframes note-open{from{opacity:0; translate:0 -6px}}
+.qa-empty{margin:0; padding:1rem 1.2rem; background:#FFFBF2; border:2px dashed var(--ink-2); border-radius:10px; color:var(--ink-2); font-weight:600}
+@media (max-width:860px){
+  .qa{grid-template-columns:1fr}
+  .qa-side{position:static}
+  .qa-duck{display:none}
+  .note:nth-child(n){margin-inline:0; width:100%}
+}
+
 /* ===== section motion ===== */
 @keyframes stamp-in{0%{opacity:0; scale:1.7; rotate:calc(var(--tilt,0deg) - 16deg)} 55%{opacity:1; scale:.93} 75%{scale:1.03} 100%{opacity:1; scale:1; rotate:var(--tilt,0deg)}}
 @keyframes pop-up{0%{opacity:.5; translate:0 108%; scale:.92} 65%{opacity:1; scale:1.04} 100%{opacity:1; translate:0; scale:1}}
@@ -621,6 +705,7 @@ html, body{overflow-x:clip}
       <a href="#apps">Try the apps</a>
       <a href="#certificates">Certificates</a>
       <a href="#skills">Skills</a>
+      <a href="#qa">Q&amp;A</a>
     </nav>
     <a class="btn" href="https://drive.google.com/file/d/1aU_Jn5jOcFyqooyh6D9j9gBKX99j4uYn/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
   </div>
@@ -984,6 +1069,65 @@ html, body{overflow-x:clip}
     </div>
   </section>
 
+  <!-- ================= passport ================= -->
+  <section id="passport" class="pp-band" aria-labelledby="pp-h">
+    <div class="passport">
+      <div class="pp-page pp-left">
+        <p class="pp-kicker">engineer's passport</p>
+        <h2 id="pp-h">Stamped, not just listed</h2>
+        <div class="pp-id">
+          <img class="pp-photo" src="img/shaurya.jpg" alt="Shaurya Shakya" loading="lazy" width="96" height="120">
+          <dl class="pp-data">
+            <div><dt>Holder</dt><dd>Shaurya Shakya</dd></div>
+            <div><dt>Issued by</dt><dd>IIIT Bhagalpur, B.Tech CSE</dd></div>
+            <div><dt>Class</dt><dd>Full-stack engineer, product designer</dd></div>
+            <div><dt>Valid from</dt><dd>May 2027</dd></div>
+          </dl>
+        </div>
+        <p class="pp-mrz" aria-hidden="true">P&lt;SHAKYA&lt;&lt;SHAURYA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>FULLSTACK&lt;&lt;DESIGN&lt;&lt;SHIPS&lt;TO&lt;PROD&lt;&lt;2027</p>
+        <svg class="pp-duck" viewBox="0 0 80 84" width="92" height="96" aria-hidden="true"><path d="M15 57 L6 47 L18 50" fill="#FFD43B" stroke="#2A170E" stroke-width="3" stroke-linejoin="round"/><path d="M14 58C14 42 30 37 44 41C56 44 66 47 70 53C76 63 68 80 46 80C26 80 14 72 14 58Z" fill="#FFD43B" stroke="#2A170E" stroke-width="3"/><path d="M29 61C36 55 47 56 52 63" fill="none" stroke="#D99A14" stroke-width="3.5" stroke-linecap="round"/><circle cx="52" cy="28" r="17" fill="#FFD43B" stroke="#2A170E" stroke-width="3"/><path d="M66 27C74 26 79 30 77 34C72 36 67 35 64 33Z" fill="#F08C1A" stroke="#2A170E" stroke-width="2.5" stroke-linejoin="round"/><g class="fb-eyes"><circle cx="57" cy="24" r="3.3" fill="#2A170E"/><circle cx="58.3" cy="22.7" r="1.1" fill="#fff"/></g><circle cx="53" cy="33" r="3.2" fill="#FF9E7A" opacity=".65"/></svg>
+      </div>
+      <div class="pp-page pp-right">
+        <ul class="stamps">
+        <li class="stamp" style="--sc:#2E7D4F; --r:-8deg"><span class="stamp-mark round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><b>Live on Google Play</b></span><span class="stamp-cap">SynClock, 2026</span></li>
+        <li class="stamp" style="--sc:#2F5F9E; --r:5deg"><span class="stamp-mark rect"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><b>742 tests passing</b></span><span class="stamp-cap">SynClock, across 66 files</span></li>
+        <li class="stamp" style="--sc:#A23E2A; --r:-4deg"><span class="stamp-mark oval"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><b>Live e&#8209;pharmacy</b></span><span class="stamp-cap">Founded and run: Army Medicine Supplier</span></li>
+        <li class="stamp" style="--sc:#C2552B; --r:7deg"><span class="stamp-mark round dots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg><b>SIH 2025 team lead</b></span><span class="stamp-cap">Led a team of six at Smart India Hackathon</span></li>
+        <li class="stamp" style="--sc:#6B4BB0; --r:-6deg"><span class="stamp-mark rect double"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>ServiceNow CSA + CAD</b></span><span class="stamp-cap">Certified System Administrator and Application Developer</span></li>
+        <li class="stamp" style="--sc:#1F7A80; --r:4deg"><span class="stamp-mark round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><b>CodeChef 3&#9733;</b></span><span class="stamp-cap">Rating 1613</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= recruiter Q&A ================= -->
+  <section id="qa" class="qa" aria-labelledby="qa-h">
+    <div class="qa-side">
+      <h2 id="qa-h">Questions recruiters ask</h2>
+      <p>The short answers, pinned up. Tap a note to open it.</p>
+      <label class="qa-label" for="qaSearch">grep a question</label>
+      <div class="qa-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="qaSearch" type="search" placeholder="remote, join, stack..." autocomplete="off"></div>
+      <p class="qa-count" aria-live="polite"><span id="qaCount">8</span> notes on the board</p>
+      <svg class="qa-duck" viewBox="0 0 120 100" width="120" height="100" aria-hidden="true">
+        <g transform="translate(0 14)"><path d="M15 57 L6 47 L18 50" fill="#FFD43B" stroke="#2A170E" stroke-width="3" stroke-linejoin="round"/><path d="M14 58C14 42 30 37 44 41C56 44 66 47 70 53C76 63 68 80 46 80C26 80 14 72 14 58Z" fill="#FFD43B" stroke="#2A170E" stroke-width="3"/><path d="M29 61C36 55 47 56 52 63" fill="none" stroke="#D99A14" stroke-width="3.5" stroke-linecap="round"/><circle cx="52" cy="28" r="17" fill="#FFD43B" stroke="#2A170E" stroke-width="3"/><path d="M66 27C74 26 79 30 77 34C72 36 67 35 64 33Z" fill="#F08C1A" stroke="#2A170E" stroke-width="2.5" stroke-linejoin="round"/><g class="fb-eyes"><circle cx="57" cy="24" r="3.3" fill="#2A170E"/><circle cx="58.3" cy="22.7" r="1.1" fill="#fff"/></g><circle cx="53" cy="33" r="3.2" fill="#FF9E7A" opacity=".65"/></g>
+        <path d="M88 4h26a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-14l-8 8v-8h-4a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#FFFDF8" stroke="#2A170E" stroke-width="2.5"/>
+        <text x="101" y="27" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="800" fill="#C2552B">?</text>
+      </svg>
+      <a class="btn solid" href="mailto:iiitianshauryashakya8055@gmail.com?subject=A%20question%20for%20you">Ask your own question</a>
+    </div>
+    <div class="board">
+        <details class="note" style="--pin:#E0533D; --r:-1.2deg"><summary>When can you join?</summary><p>Full-time from May 2027, when I graduate from IIIT Bhagalpur. I'm open to internships before that too: email me with dates.</p></details>
+        <details class="note" style="--pin:#3D7BD9; --r:.9deg"><summary>Can you work remotely?</summary><p>Yes. At Travafa I work in a remote team of eleven engineers, shipping across web, mobile and backend.</p></details>
+        <details class="note" style="--pin:#E0A23D; --r:-.6deg"><summary>Have you shipped to production?</summary><p>Yes. Army Medicine Supplier is a live e-pharmacy I founded and run, SynClock is live on Google Play, and at Travafa I've worked on releases to both app stores.</p></details>
+        <details class="note" style="--pin:#D9577E; --r:1.3deg"><summary>What's your strongest stack?</summary><p>React and Next.js with TypeScript on the web, NestJS or Go on the server with PostgreSQL, and Flutter for mobile.</p></details>
+        <details class="note" style="--pin:#E0533D; --r:-1.2deg"><summary>Are you a designer or an engineer?</summary><p>Both. I design the interface in Figma, then build it. At Travafa my role is design and frontend, plus backend pieces in Django and Go.</p></details>
+        <details class="note" style="--pin:#3D7BD9; --r:.9deg"><summary>How do you keep things from breaking?</summary><p>Tests and explicit states. SynClock has 742 automated tests, the e-pharmacy's order flow is a 15-state machine where illegal moves throw, and SnapFloat's releases are self-tested on CI before they're published.</p></details>
+        <details class="note" style="--pin:#E0A23D; --r:-.6deg"><summary>Can I see your code?</summary><p>Yes. SynClock, Army Medicine Supplier, SnapFloat and QuickGo are on <a href="https://github.com/shaurya-8055" target="_blank" rel="noopener">my GitHub</a>.</p></details>
+        <details class="note" style="--pin:#D9577E; --r:1.3deg"><summary>What kind of role are you looking for?</summary><p>Software engineering and product design roles, especially correctness-critical systems with an interface a real person has to use.</p></details>
+        <p class="qa-empty" hidden>No note matches that. Try another word, or email me.</p>
+    </div>
+  </section>
+
   <!-- ================= contact ================= -->
   <div class="contact" id="contact">
     <div>
@@ -1029,7 +1173,7 @@ html, body{overflow-x:clip}
       </div>
       <nav class="foot-col" aria-label="Footer">
         <b>Explore</b>
-        <a href="#work">Selected work</a><a href="#journey">Journey</a><a href="#apps">Try the apps</a><a href="#certificates">Certificates</a><a href="#skills">Skills</a><a href="./synclock/">SynClock product page</a>
+        <a href="#work">Selected work</a><a href="#journey">Journey</a><a href="#apps">Try the apps</a><a href="#certificates">Certificates</a><a href="#skills">Skills</a><a href="#qa">Q&amp;A</a><a href="./synclock/">SynClock product page</a>
       </nav>
       <div class="foot-col">
         <b>Say hello</b>
@@ -1156,6 +1300,34 @@ html, body{overflow-x:clip}
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   n.classList.add("ready");
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { n.classList.add("in"); o.disconnect(); } }), {threshold: .2}).observe(n);
+})();
+
+/* passport stamps press in one by one; the Q&A board filters as you type */
+(() => {
+  const pp = document.querySelector(".passport");
+  if (pp && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    pp.classList.add("js");
+    new IntersectionObserver((es, o) => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      pp.querySelectorAll(".stamp").forEach((st, i) => { st.style.setProperty("--dl", i * 180 + "ms"); st.classList.add("in"); });
+      o.disconnect();
+    }), {threshold: .35}).observe(pp);
+  }
+  const q = document.getElementById("qaSearch");
+  if (!q) return;
+  const notes = [...document.querySelectorAll(".board .note")], count = document.getElementById("qaCount"), empty = document.querySelector(".qa-empty");
+  q.addEventListener("input", () => {
+    const t = q.value.trim().toLowerCase();
+    let n = 0;
+    notes.forEach(x => {
+      const hit = !t || x.textContent.toLowerCase().includes(t);
+      x.hidden = !hit;
+      if (hit) n++;
+      x.open = !!t && hit;
+    });
+    count.textContent = n;
+    empty.hidden = n > 0;
+  });
 })();
 
 /* top bar gets a hairline once you scroll */
