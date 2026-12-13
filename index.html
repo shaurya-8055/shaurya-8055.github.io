@@ -504,6 +504,7 @@ html, body{overflow-x:clip}
 .stack .tile:hover .media:not(.bare){rotate:0deg; scale:1.015}
 .media.bare{background:none; box-shadow:none; border-radius:0; overflow:visible; justify-self:center; align-self:center; display:block}
 .media.bare .device{rotate:2deg; transition:rotate .3s var(--ease-silk)}
+.media.bare.phones{display:flex; width:100%; max-width:440px}
 .stack .tile:hover .media.bare .device{rotate:0deg}
 .live b{display:block; font:700 var(--step--1)/1.2 var(--body); color:var(--k); letter-spacing:.06em; text-transform:uppercase; margin-bottom:.5rem}
 .live ul{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(12rem,1fr)); gap:.35rem 1rem}
@@ -804,7 +805,7 @@ html, body{overflow-x:clip}
         <h3>QuickGo</h3>
         <p>E-commerce and on-demand services with three Flutter clients (customer, worker, admin) on Node.js and MongoDB: OTP sign-in, Stripe checkout, order tracking and push updates.</p>
         <div class="live"><b>What's live</b><ul><li>Product catalog and search</li><li>Cart and checkout</li><li>Service requests</li><li>Order tracking</li><li>User dashboard</li><li>Technician management</li></ul></div>
-        <a class="media bare" href="https://shaurya-8055.github.io/QUICKGO/emulator.html" target="_blank" rel="noopener" aria-label="Open QuickGo in the device emulator"><span class="device"><span class="scr"><img src="img/quickgo-home.webp" alt="QuickGo home screen: search, a sports banner, top categories and featured school bags" loading="lazy" width="600" height="1300"></span></span></a>
+        <a class="media bare phones" href="https://shaurya-8055.github.io/QUICKGO/emulator.html" target="_blank" rel="noopener" aria-label="Open QuickGo in the device emulator"><span class="device"><span class="scr"><img src="img/quickgo-home.webp" alt="QuickGo home screen: search, a sports banner, top categories and featured school bags" loading="lazy" width="600" height="1300"></span></span><span class="device"><span class="scr"><img src="img/quickgo-services.webp" alt="QuickGo home services: AC repair, mobile repair, appliance repair, electrician, plumber and painter" loading="lazy" width="600" height="1300"></span></span></a>
         <div class="chips"><span class="chip">Flutter</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Stripe</span></div>
         <div class="links"><a href="#apps" data-app="0">Try it below</a><a href="https://shaurya-8055.github.io/QUICKGO/emulator.html" target="_blank" rel="noopener">Device emulator</a><a href="https://github.com/shaurya-8055/QUICKGO" target="_blank" rel="noopener">GitHub</a></div>
       </article>
