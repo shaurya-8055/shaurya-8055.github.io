@@ -271,11 +271,28 @@ section{padding:clamp(3.5rem, 8vw, 6.5rem) 0 0}
 @media (max-width: 420px){ .devs button span{display:none} .devs button{padding:.55rem .8rem} }
 
 /* ---------- certificates & skills ---------- */
-.certs{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:1rem}
-.cert{border-radius:22px; padding:1.2rem 1.3rem; background:var(--c); display:flex; flex-direction:column; gap:.35rem}
-.cert b{font:700 var(--step-1)/1.2 var(--display); letter-spacing:-.01em}
-.cert span{color:var(--ink-2); font-size:var(--step--1)}
-.cert .links{padding-top:.5rem}
+.certs{display:block; padding-bottom:2rem}
+.cert{position:sticky; top:calc(5.6rem + var(--i) * 1.1rem); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:clamp(1.4rem,4vw,3.4rem); align-items:center;
+  min-height:clamp(300px,34vw,400px); margin-bottom:clamp(1.4rem,3vw,2.2rem); border-radius:30px; padding:clamp(1.4rem,3.4vw,2.6rem); background:var(--c);
+  box-shadow:0 -1px 0 rgba(255,255,255,.7) inset, 0 24px 50px -20px rgba(42,23,14,.25); transform-origin:50% 0; will-change:transform}
+.cert .ct{display:flex; flex-direction:column; gap:.5rem}
+.cert small{font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3)}
+.cert b{font:700 var(--step-2)/1.1 var(--display); letter-spacing:-.015em}
+.cert span{color:var(--ink-2); font-size:var(--step-0, 1rem); max-width:34ch}
+.cert .links{padding-top:.7rem; display:flex; gap:1.2rem; flex-wrap:wrap}
+.cert .no{position:absolute; top:1.2rem; right:1.5rem; font:700 .8rem/1 var(--display); color:var(--ink-3); letter-spacing:.08em}
+.glimpse{margin:0; aspect-ratio:900/637; border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 22px 44px -16px rgba(42,23,14,.4), 0 0 0 1px rgba(42,23,14,.06); rotate:1.5deg; transition:rotate .4s, scale .4s}
+.cert:hover .glimpse{rotate:0deg; scale:1.02}
+.glimpse img{display:block; width:100%; height:100%; object-fit:cover}
+.glimpse.badge{display:grid; place-items:center; background:#fff}
+.glimpse.badge img{width:58%; height:auto; object-fit:contain}
+.glimpse.cc{display:flex; flex-direction:column; justify-content:center; gap:.4rem; padding:2rem 2.4rem; background:#1d1410; color:#fff6e6}
+.glimpse.cc .cc-h{font:700 .9rem/1 var(--display); letter-spacing:.14em; text-transform:uppercase; color:#e9b949}
+.glimpse.cc .cc-r{font:800 clamp(3.2rem,7vw,5.2rem)/1 var(--display); letter-spacing:-.03em; color:#fff6e6}
+.glimpse.cc .cc-s{font-size:1.6rem; color:#e9b949; letter-spacing:.2em}
+.glimpse.cc .cc-t{color:#cbb9a6; font-size:.95rem}
+@media (max-width:720px){ .cert{grid-template-columns:1fr; top:calc(4.6rem + var(--i) * .7rem); min-height:0} .cert .no{display:none} .glimpse{order:-1; rotate:0deg} }
+@media (prefers-reduced-motion: reduce){ .cert{position:relative; top:auto} }
 .skills{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.6rem 2rem}
 .skills h3{font-size:var(--step-1); margin-bottom:.7rem}
 .skills .chips .chip{background:var(--c); color:var(--ink); font-size:.86rem; padding:.36rem .75rem}
@@ -704,12 +721,32 @@ html, body{overflow-x:clip}
   <!-- ================= certificates ================= -->
   <section id="certificates" aria-labelledby="cert-h">
     <div class="sec-head"><h2 id="cert-h">Certificates and awards</h2></div>
-    <div class="certs">
-      <div class="cert" style="--c:var(--mint)"><b>Certified System Administrator</b><span>ServiceNow, issued June 2026</span><div class="links"><a href="certs/servicenow-csa.pdf" target="_blank" rel="noopener">PDF</a><a href="https://www.credly.com/badges/2a6b351f-b708-4a08-bc20-9db665229be5/public_url" target="_blank" rel="noopener">Verify on Credly</a></div></div>
-      <div class="cert" style="--c:var(--sky)"><b>Certified Application Developer</b><span>ServiceNow</span><div class="links"><a href="certs/servicenow-cad.pdf" target="_blank" rel="noopener">PDF</a><a href="https://www.credly.com/badges/26af645c-f417-4f49-96af-ba0b49a7696d/public_url" target="_blank" rel="noopener">Verify on Credly</a></div></div>
-      <div class="cert" style="--c:var(--peach)"><b>Introduction to Cybersecurity</b><span>Cisco Networking Academy</span><div class="links"><a href="https://www.credly.com/badges/f8393e3c-0b43-4348-9df0-b4ea452ae819/public_url" target="_blank" rel="noopener">Verify on Credly</a></div></div>
-      <div class="cert" style="--c:var(--rose)"><b>Smart India Hackathon 2025</b><span>4th of 58 in the IIIT Bhagalpur qualifier, 6th overall</span><div class="links"><a href="https://drive.google.com/file/d/1iYqEE91WQVqWy-DlZs4BEFO1AIyZ5A33/view?usp=sharing" target="_blank" rel="noopener">View certificate</a></div></div>
-      <div class="cert" style="--c:var(--butter)"><b>CodeChef 3-star</b><span>1613 peak rating, top 2.5%</span><div class="links"><a href="https://www.codechef.com/users/shaurya_8055" target="_blank" rel="noopener">View profile</a></div></div>
+    <div class="certs" id="certStack">
+      <article class="cert" style="--c:var(--mint); --i:0"><span class="no">01 / 05</span>
+        <div class="ct"><small>ServiceNow · June 2026</small><b>Certified System Administrator</b><span>Configuring and running a ServiceNow instance: users, data, security and the platform's core apps.</span>
+          <div class="links"><a href="certs/servicenow-csa.pdf" target="_blank" rel="noopener">PDF</a><a href="https://www.credly.com/badges/2a6b351f-b708-4a08-bc20-9db665229be5/public_url" target="_blank" rel="noopener">Verify on Credly</a></div></div>
+        <figure class="glimpse"><img src="certs/servicenow-csa-cert.png" alt="ServiceNow Certified System Administrator certificate for Shaurya Shakya" loading="lazy" width="900" height="637"></figure>
+      </article>
+      <article class="cert" style="--c:var(--sky); --i:1"><span class="no">02 / 05</span>
+        <div class="ct"><small>ServiceNow · June 2026</small><b>Certified Application Developer</b><span>Building apps on the ServiceNow platform: tables, scripts, flows and access control.</span>
+          <div class="links"><a href="certs/servicenow-cad.pdf" target="_blank" rel="noopener">PDF</a><a href="https://www.credly.com/badges/26af645c-f417-4f49-96af-ba0b49a7696d/public_url" target="_blank" rel="noopener">Verify on Credly</a></div></div>
+        <figure class="glimpse"><img src="certs/servicenow-cad-cert.png" alt="ServiceNow Certified Application Developer certificate for Shaurya Shakya" loading="lazy" width="900" height="637"></figure>
+      </article>
+      <article class="cert" style="--c:var(--peach); --i:2"><span class="no">03 / 05</span>
+        <div class="ct"><small>Cisco Networking Academy</small><b>Introduction to Cybersecurity</b><span>Threats, attacks and the basics of keeping systems and data safe.</span>
+          <div class="links"><a href="https://www.credly.com/badges/f8393e3c-0b43-4348-9df0-b4ea452ae819/public_url" target="_blank" rel="noopener">Verify on Credly</a></div></div>
+        <figure class="glimpse badge"><img src="certs/cisco-cyber.png" alt="Cisco Introduction to Cybersecurity badge" loading="lazy" width="352" height="352"></figure>
+      </article>
+      <article class="cert" style="--c:var(--rose); --i:3"><span class="no">04 / 05</span>
+        <div class="ct"><small>Smart India Hackathon 2025</small><b>Internal hackathon, IIIT Bhagalpur</b><span>4th of 58 in the IIIT Bhagalpur qualifier, 6th overall, leading a team of six.</span>
+          <div class="links"><a href="https://drive.google.com/file/d/1iYqEE91WQVqWy-DlZs4BEFO1AIyZ5A33/view?usp=sharing" target="_blank" rel="noopener">View certificate</a></div></div>
+        <figure class="glimpse"><img src="certs/sih-2025.jpg" alt="Smart India Hackathon 2025 internal hackathon certificate of merit for Shaurya Shakya" loading="lazy" width="900" height="636"></figure>
+      </article>
+      <article class="cert" style="--c:var(--butter); --i:4"><span class="no">05 / 05</span>
+        <div class="ct"><small>Competitive programming</small><b>CodeChef 3-star</b><span>1613 peak rating, top 2.5%, with 200+ DSA problems solved.</span>
+          <div class="links"><a href="https://www.codechef.com/users/shaurya_8055" target="_blank" rel="noopener">View profile</a></div></div>
+        <figure class="glimpse cc" aria-hidden="true"><span class="cc-h">CodeChef · shaurya_8055</span><span class="cc-s">★★★</span><span class="cc-r">1613</span><span class="cc-t">Peak rating · top 2.5%</span></figure>
+      </article>
     </div>
   </section>
 
@@ -746,6 +783,27 @@ html, body{overflow-x:clip}
 </footer>
 
 <script>
+/* certificates: each card shrinks and dims as the next one slides over it */
+(() => {
+  const cards = [...document.querySelectorAll("#certStack .cert")];
+  if (!cards.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    cards.forEach((c, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / a.height));
+      c.style.transform = `scale(${1 - p * 0.06})`;
+      c.style.filter = `brightness(${1 - p * 0.1})`;
+    });
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, {passive: true});
+  addEventListener("resize", update);
+  update();
+})();
+
 /* top bar gets a hairline once you scroll */
 const topbar = document.getElementById("top");
 addEventListener("scroll", () => topbar.classList.toggle("scrolled", scrollY > 8), {passive: true});
@@ -917,7 +975,7 @@ addEventListener("scroll", () => topbar.classList.toggle("scrolled", scrollY > 8
       e.style.animationDelay = (Math.min(i,7)*70) + 'ms';
     });
   }
-  tag('#certificates li, #certificates .cert', 'stamp');
+  tag('#certificates li', 'stamp');
   tag('#journey li', 'step');
   tag('#skills .chip, #skills li', 'pop');
   document.querySelectorAll('.tile').forEach(function(e,i){
