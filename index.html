@@ -351,6 +351,30 @@ section{padding:clamp(3.5rem, 8vw, 6.5rem) 0 0}
   min-height:clamp(300px,34vw,400px); margin-bottom:clamp(1.4rem,3vw,2.2rem); border-radius:30px; padding:clamp(1.4rem,3.4vw,2.6rem); background:var(--c);
   box-shadow:0 -1px 0 rgba(255,255,255,.7) inset, 0 24px 50px -20px rgba(42,23,14,.25); transform-origin:50% 0; will-change:transform}
 .cert .ct{display:flex; flex-direction:column; gap:.5rem}
+/* editor-window dressing */
+.cert{--pad:clamp(1.4rem,3.4vw,2.6rem); border:2px solid var(--ink); box-shadow:0 6px 0 var(--ink), 0 24px 50px -20px rgba(42,23,14,.25); align-content:start}
+.cert-bar{grid-column:1 / -1; display:flex; align-items:center; gap:.4rem; margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; padding:.7rem var(--pad);
+  border-bottom:2px solid var(--ink); background:rgba(255,253,248,.55); border-radius:28px 28px 0 0}
+.cert-bar i{width:11px; height:11px; border-radius:50%; background:#FF6159; border:1.5px solid #2a170e55}
+.cert-bar i:nth-child(2){background:#FFBD2E} .cert-bar i:nth-child(3){background:#28C840}
+.cert-bar span{margin-left:.6rem; font:700 .8rem/1 ui-monospace, Menlo, Consolas, monospace; color:var(--ink-2); max-width:none}
+.cert .no{top:.55rem}
+.cert .ct small{font:600 .82rem/1.3 ui-monospace, Menlo, Consolas, monospace; letter-spacing:0; text-transform:none; color:var(--ink-3)}
+.cert .ct small::before{content:"// "}
+@media (max-width:720px){ .cert-bar{order:-2} }
+.cert-ok{align-self:flex-start; margin-top:.3rem; padding:.3rem .6rem; border-radius:6px; background:#1d1410; color:#7CE38B; font:700 .78rem/1.2 ui-monospace, Menlo, Consolas, monospace}
+.cert .links a{display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .85rem; border:2px solid var(--ink); border-radius:8px; background:var(--paper); color:var(--ink);
+  font:700 .8rem/1 ui-monospace, Menlo, Consolas, monospace; text-decoration:none; box-shadow:0 3px 0 var(--ink); transition:transform .14s, box-shadow .14s}
+.cert .links a::before{content:">"; color:var(--link)}
+.cert .links a:hover{transform:translateY(-2px); box-shadow:0 5px 0 var(--ink)}
+.cert .links{gap:.6rem}
+.glimpse{position:relative; padding-top:30px; aspect-ratio:900/670; border:2px solid var(--ink)}
+.glimpse::before{content:attr(data-file); position:absolute; inset:0 0 auto; height:30px; z-index:1; display:flex; align-items:center; padding-left:3.4rem;
+  background:radial-gradient(circle at 1rem 50%, #FF6159 4px, transparent 4.5px), radial-gradient(circle at 1.75rem 50%, #FFBD2E 4px, transparent 4.5px), radial-gradient(circle at 2.5rem 50%, #28C840 4px, transparent 4.5px), #1d1410;
+  color:#BFA690; font:600 .72rem/1 ui-monospace, Menlo, Consolas, monospace}
+.glimpse.cc{padding-top:calc(30px + 1.4rem)}
+.cmd-line{font:700 .9rem/1 ui-monospace, Menlo, Consolas, monospace; color:var(--ink-2) !important}
+.cmd-line span{margin-left:.5rem; padding:.2rem .5rem; border-radius:6px; background:#1d1410; color:#7CE38B}
 .cert small{font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3)}
 .cert b{font:700 var(--step-2)/1.1 var(--display); letter-spacing:-.015em}
 .cert span{color:var(--ink-2); font-size:var(--step-0, 1rem); max-width:34ch}
@@ -517,24 +541,24 @@ html, body{overflow-x:clip}
 .corridor-floor{display:none}
 .door-end{display:none}
 .is-pinned .door-end{display:block; align-self:end}
-.door-end a{display:grid; place-content:center; gap:.4rem; text-align:center; width:clamp(12rem,17vw,15.5rem); height:clamp(14rem,30vh,19rem); border:3px dashed var(--ink-3); border-bottom:0;
+.door-end a{display:grid; place-content:center; gap:.4rem; text-align:center; width:clamp(12rem,19vw,18rem); height:clamp(14rem,44vh,25rem); border:3px dashed var(--ink-3); border-bottom:0;
   border-radius:50% 50% 0 0 / 38% 38% 0 0; color:var(--ink); text-decoration:none; font:800 var(--step-1)/1.15 var(--display)}
 .door-end a span{font-size:1.6rem; color:var(--link); animation:w-bob .6s ease-in-out infinite alternate}
 .door-end a:hover{border-color:var(--link); color:var(--link)}
-.corridor-pin.is-pinned{position:relative}
-.is-pinned .corridor-stage{position:sticky; top:4.4rem; height:calc(100vh - 4.4rem); min-height:520px; display:flex; flex-direction:column; justify-content:center; overflow:hidden;
+.corridor-pin.is-pinned{position:relative; margin-top:calc(-1 * clamp(1.5rem, 5vw, 4rem))}
+.is-pinned .corridor-stage{position:sticky; top:4.4rem; height:calc(100vh - 4.4rem); min-height:520px; display:flex; flex-direction:column; justify-content:flex-start; padding-top:clamp(1rem,3vh,2.2rem); overflow:hidden;
   margin-inline:calc(50% - 50vw); padding-inline:calc(50vw - 50%)}
 .is-pinned .sec-head{margin-bottom:.6rem}
 .is-pinned .corridor-hint{margin:0 0 1.2rem}
 .is-pinned .corridor-track{will-change:transform}
 .is-pinned .corridor{display:flex; width:max-content; gap:clamp(2.6rem,6vw,5.5rem); margin:0; padding:0 40vw 0 clamp(18rem,36vw,34rem); align-items:end}
-.is-pinned .door__link{width:clamp(12rem,17vw,15.5rem); max-width:none}
-.is-pinned .door__frame{height:clamp(14rem,30vh,19rem)}
+.is-pinned .door__link{width:clamp(12rem,19vw,18rem); max-width:none}
+.is-pinned .door__frame{height:clamp(14rem,44vh,25rem)}
 .is-pinned .door__name{font-size:var(--step-1)}
 .is-pinned .door__meta{font-size:.82rem}
 .is-pinned .door__room-label{font-size:.95rem}
 .is-pinned .door__room-desc{font-size:.85rem}
-.is-pinned .corridor-floor{display:block; position:relative; height:4.2rem; margin-top:.55rem; margin-inline:calc(50% - 50vw);
+.is-pinned .corridor-floor{display:block; position:relative; flex:1 1 auto; min-height:4.2rem; height:auto; margin-top:.55rem; margin-inline:calc(50% - 50vw);
   background:repeating-linear-gradient(90deg, transparent 0 calc(9rem - 2px), #2a170e26 calc(9rem - 2px) 9rem), linear-gradient(#E3A762, #D18F4C);
   border-top:3px solid var(--ink)}
 .walker{position:absolute; left:0; bottom:calc(100% - .6rem); width:80px; translate:var(--wx,8vw) 0; transition:translate .12s linear}
@@ -1132,32 +1156,32 @@ html, body{overflow-x:clip}
 
   <!-- ================= certificates ================= -->
   <section id="certificates" aria-labelledby="cert-h">
-    <div class="sec-head"><h2 id="cert-h">Certificates and awards</h2></div>
+    <div class="sec-head"><h2 id="cert-h">Certificates and awards</h2><p class="cmd-line">$ ls ~/certificates <span>5 files</span></p></div>
     <div class="certs" id="certStack">
-      <article class="cert" style="--c:var(--mint); --i:0"><span class="no">01 / 05</span>
-        <div class="ct"><small>ServiceNow · June 2026</small><b>Certified System Administrator</b><span>Configuring and running a ServiceNow instance: users, data, security and the platform's core apps.</span>
+      <article class="cert" style="--c:var(--mint); --i:0"><span class="no">01 / 05</span><div class="cert-bar" aria-hidden="true"><i></i><i></i><i></i><span>servicenow-csa.cert</span></div>
+        <div class="ct"><small>ServiceNow · June 2026</small><b>Certified System Administrator</b><span>Configuring and running a ServiceNow instance: users, data, security and the platform's core apps.</span><code class="cert-ok">&#10003; verified on Credly</code>
           <div class="links"><a href="certs/servicenow-csa.pdf" target="_blank" rel="noopener">PDF</a><a href="https://www.credly.com/badges/2a6b351f-b708-4a08-bc20-9db665229be5/public_url" target="_blank" rel="noopener">Verify on Credly</a></div></div>
-        <figure class="glimpse"><img src="certs/servicenow-csa-cert.png" alt="ServiceNow Certified System Administrator certificate for Shaurya Shakya" loading="lazy" width="900" height="637"></figure>
+        <figure data-file="servicenow-csa.png" class="glimpse"><img src="certs/servicenow-csa-cert.png" alt="ServiceNow Certified System Administrator certificate for Shaurya Shakya" loading="lazy" width="900" height="637"></figure>
       </article>
-      <article class="cert" style="--c:var(--sky); --i:1"><span class="no">02 / 05</span>
-        <div class="ct"><small>ServiceNow · June 2026</small><b>Certified Application Developer</b><span>Building apps on the ServiceNow platform: tables, scripts, flows and access control.</span>
+      <article class="cert" style="--c:var(--sky); --i:1"><span class="no">02 / 05</span><div class="cert-bar" aria-hidden="true"><i></i><i></i><i></i><span>servicenow-cad.cert</span></div>
+        <div class="ct"><small>ServiceNow · June 2026</small><b>Certified Application Developer</b><span>Building apps on the ServiceNow platform: tables, scripts, flows and access control.</span><code class="cert-ok">&#10003; verified on Credly</code>
           <div class="links"><a href="certs/servicenow-cad.pdf" target="_blank" rel="noopener">PDF</a><a href="https://www.credly.com/badges/26af645c-f417-4f49-96af-ba0b49a7696d/public_url" target="_blank" rel="noopener">Verify on Credly</a></div></div>
-        <figure class="glimpse"><img src="certs/servicenow-cad-cert.png" alt="ServiceNow Certified Application Developer certificate for Shaurya Shakya" loading="lazy" width="900" height="637"></figure>
+        <figure data-file="servicenow-cad.png" class="glimpse"><img src="certs/servicenow-cad-cert.png" alt="ServiceNow Certified Application Developer certificate for Shaurya Shakya" loading="lazy" width="900" height="637"></figure>
       </article>
-      <article class="cert" style="--c:var(--peach); --i:2"><span class="no">03 / 05</span>
-        <div class="ct"><small>Cisco Networking Academy</small><b>Introduction to Cybersecurity</b><span>Threats, attacks and the basics of keeping systems and data safe.</span>
+      <article class="cert" style="--c:var(--peach); --i:2"><span class="no">03 / 05</span><div class="cert-bar" aria-hidden="true"><i></i><i></i><i></i><span>cisco-cybersecurity.badge</span></div>
+        <div class="ct"><small>Cisco Networking Academy</small><b>Introduction to Cybersecurity</b><span>Threats, attacks and the basics of keeping systems and data safe.</span><code class="cert-ok">&#10003; verified on Credly</code>
           <div class="links"><a href="https://www.credly.com/badges/f8393e3c-0b43-4348-9df0-b4ea452ae819/public_url" target="_blank" rel="noopener">Verify on Credly</a></div></div>
-        <figure class="glimpse badge"><img src="certs/cisco-cyber.png" alt="Cisco Introduction to Cybersecurity badge" loading="lazy" width="352" height="352"></figure>
+        <figure data-file="cisco-badge.png" class="glimpse badge"><img src="certs/cisco-cyber.png" alt="Cisco Introduction to Cybersecurity badge" loading="lazy" width="352" height="352"></figure>
       </article>
-      <article class="cert" style="--c:var(--rose); --i:3"><span class="no">04 / 05</span>
-        <div class="ct"><small>Smart India Hackathon 2025</small><b>Internal hackathon, IIIT Bhagalpur</b><span>4th of 58 in the IIIT Bhagalpur qualifier, 6th overall, leading a team of six.</span>
+      <article class="cert" style="--c:var(--rose); --i:3"><span class="no">04 / 05</span><div class="cert-bar" aria-hidden="true"><i></i><i></i><i></i><span>sih-2025.award</span></div>
+        <div class="ct"><small>Smart India Hackathon 2025</small><b>Internal hackathon, IIIT Bhagalpur</b><span>4th of 58 in the IIIT Bhagalpur qualifier, 6th overall, leading a team of six.</span><code class="cert-ok">&#10003; certificate of merit</code>
           <div class="links"><a href="https://drive.google.com/file/d/1iYqEE91WQVqWy-DlZs4BEFO1AIyZ5A33/view?usp=sharing" target="_blank" rel="noopener">View certificate</a></div></div>
-        <figure class="glimpse"><img src="certs/sih-2025.jpg" alt="Smart India Hackathon 2025 internal hackathon certificate of merit for Shaurya Shakya" loading="lazy" width="900" height="636"></figure>
+        <figure data-file="sih-2025.jpg" class="glimpse"><img src="certs/sih-2025.jpg" alt="Smart India Hackathon 2025 internal hackathon certificate of merit for Shaurya Shakya" loading="lazy" width="900" height="636"></figure>
       </article>
-      <article class="cert" style="--c:var(--butter); --i:4"><span class="no">05 / 05</span>
-        <div class="ct"><small>Competitive programming</small><b>CodeChef 3-star</b><span>1613 peak rating, top 2.5%, with 200+ DSA problems solved.</span>
+      <article class="cert" style="--c:var(--butter); --i:4"><span class="no">05 / 05</span><div class="cert-bar" aria-hidden="true"><i></i><i></i><i></i><span>codechef.rating</span></div>
+        <div class="ct"><small>Competitive programming</small><b>CodeChef 3-star</b><span>1613 peak rating, top 2.5%, with 200+ DSA problems solved.</span><code class="cert-ok">&#10003; 3 stars, peak 1613</code>
           <div class="links"><a href="https://www.codechef.com/users/shaurya_8055" target="_blank" rel="noopener">View profile</a></div></div>
-        <figure class="glimpse cc" aria-hidden="true"><span class="cc-h">CodeChef · shaurya_8055</span><span class="cc-s">★★★</span><span class="cc-r">1613</span><span class="cc-t">Peak rating · top 2.5%</span></figure>
+        <figure data-file="codechef --profile" class="glimpse cc" aria-hidden="true"><span class="cc-h">CodeChef · shaurya_8055</span><span class="cc-s">★★★</span><span class="cc-r">1613</span><span class="cc-t">Peak rating · top 2.5%</span></figure>
       </article>
     </div>
   </section>
@@ -1341,10 +1365,11 @@ html, body{overflow-x:clip}
     track.style.transform = `translateX(${-p * travel}px)`;
     const sw = stage.clientWidth, wx = sw * (0.06 + 0.5 * p);
     walker.style.setProperty("--wx", wx + "px");
-    const robot = stage.getBoundingClientRect().left + wx + 60;
+    // like TeddyPups: a door swings open as it reaches the middle of the screen
+    const mid = stage.getBoundingClientRect().left + sw * 0.56;
     doors.forEach(d => {
       const b = d.getBoundingClientRect();
-      d.toggleAttribute("data-open", b.left + b.width * 0.35 < robot);
+      d.toggleAttribute("data-open", b.left + b.width / 2 < mid);
     });
     if (p !== last) {
       walker.classList.toggle("is-back", p < last);
