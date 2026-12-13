@@ -430,9 +430,10 @@ html, body{overflow-x:clip}
 .corridor-pin.is-pinned{position:relative}
 .is-pinned .corridor-stage{position:sticky; top:4.4rem; height:calc(100vh - 4.4rem); min-height:520px; display:flex; flex-direction:column; justify-content:center; overflow:hidden;
   margin-inline:calc(50% - 50vw); padding-inline:calc(50vw - 50%)}
-.is-pinned .corridor-hint{margin:0 0 1.6rem}
+.is-pinned .sec-head{margin-bottom:.6rem}
+.is-pinned .corridor-hint{margin:0 0 1.2rem}
 .is-pinned .corridor-track{will-change:transform}
-.is-pinned .corridor{display:flex; width:max-content; gap:clamp(2.6rem,6vw,5.5rem); margin:0; padding:0 40vw 0 2vw; align-items:end}
+.is-pinned .corridor{display:flex; width:max-content; gap:clamp(2.6rem,6vw,5.5rem); margin:0; padding:0 40vw 0 clamp(18rem,36vw,34rem); align-items:end}
 .is-pinned .door__link{width:clamp(12rem,17vw,15.5rem); max-width:none}
 .is-pinned .door__frame{height:clamp(14rem,30vh,19rem)}
 .is-pinned .door__name{font-size:var(--step-1)}
@@ -666,12 +667,11 @@ html, body{overflow-x:clip}
 
   <!-- ================= work ================= -->
   <section id="work" aria-labelledby="work-h">
-    <div class="sec-head">
-      <h2 id="work-h">Selected work</h2>
-      <p>Products I designed and built end to end, from the first screen to production.</p>
-    </div>
-
     <div class="corridor-pin" id="corridorPin"><div class="corridor-stage">
+      <div class="sec-head">
+        <h2 id="work-h">Selected work</h2>
+        <p>Products I designed and built end to end, from the first screen to production.</p>
+      </div>
       <p class="corridor-hint">Five projects, five doors. Keep scrolling to walk past them, or step through one to read its story.</p>
     <div class="corridor-track"><ul class="corridor" aria-label="Projects"><li class="door" style="--door:var(--sky); --tilt:0.8deg">
         <a class="door__link" href="#travafa">
